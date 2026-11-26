@@ -96,3 +96,13 @@ Cloudflare の Build command が `rm -rf dist && npx wrangler pages functions bu
 - service worker はオフライン画面だけを保存し、ページや予約データは一切キャッシュしない（デプロイ後すぐに新しい内容が出る／古い予約表が表示されることはない）。
 - プライバシーポリシーに「お客様の端末への保存」を追記。
 - 新しいファイル：`manifest.webmanifest`、`manifest-admin.webmanifest`、`sw.js`、`pwa.js`、`customer-store.js`、`offline.html`、`images/icon-*.png`、`images/admin-*.png`（`apple-touch-icon.png` も作り直し）。
+
+## V18.30（管理画面：スマホへのプッシュ通知）
+- Web予約が**入った／日時が変わった／内容が変わった／キャンセルされた**とき、管理画面を閉じていても、登録した端末に通知が届く（例：「Web予約が入りました　11/27（金） 10:00」）。通知を押すと、管理画面のその日の予約表が開く。
+- **お客様の名前・電話番号・症状は通知に含めない**（ロック画面に出ても安全）。メニュー名はメニューが2つ以上提供されているときだけ。
+- 管理画面での入力や「今から止める」は通知しない（自分の操作のため）。
+- 設定：「設定 → 通知（この端末）→ スマホに通知」で「この端末で通知を受け取る」→ 許可 → テスト通知が届く。端末ごとに登録、言語（日本語／中文）も端末ごと。「受け取らない」で解除。
+  - iPhone・iPad は、管理画面を「ホーム画面に追加」して、ホーム画面のアイコンから開いたときだけ設定できる（iOS 16.4 以降）。Android は Chrome でそのまま可。
+  - 音声での読み上げ（店で管理画面を開いているとき）はこれまでどおり。プッシュ通知は端末の通知音のみ。
+- 仕組み：Web Push（VAPID）。暗号化（RFC 8291）と署名（RFC 8292）は外部ライブラリなしで実装し、テストで node:crypto による別実装で復号・検証している。鍵は初回に自動生成して settings（`push_vapid`）に保存するため、**Cloudflare 側の設定は不要**。登録端末は新しいテーブル `push_subscriptions`（自動作成）。解除された端末（410）は自動で削除。
+- 新しいファイル：`functions/lib/webpush.js`、`functions/api/admin/push.js`、`tests/webpush.mjs`。`sw.js` に通知の表示とクリック時の動作を追加。管理画面は `?date=YYYY-MM-DD` でその日を開けるように。

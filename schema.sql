@@ -49,3 +49,6 @@ INSERT OR IGNORE INTO settings(key,value) VALUES
 -- Staff login brute-force protection (also created automatically on first login).
 CREATE TABLE IF NOT EXISTS login_failures (ip TEXT NOT NULL, at INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS idx_login_failures_at ON login_failures(at);
+
+-- Staff devices that receive push notifications (also created automatically).
+CREATE TABLE IF NOT EXISTS push_subscriptions (endpoint TEXT PRIMARY KEY, p256dh TEXT NOT NULL, auth TEXT NOT NULL, lang TEXT NOT NULL DEFAULT 'ja', label TEXT, created_at TEXT NOT NULL, fail_count INTEGER NOT NULL DEFAULT 0);

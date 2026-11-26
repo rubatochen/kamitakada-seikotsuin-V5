@@ -344,6 +344,7 @@
     .a-install{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}
     .a-install strong{font-size:14px}
     .a-install .a-cap-note{margin:4px 0 8px}
+    .a-push-actions{display:flex;flex-wrap:wrap;gap:8px}
     .a-search .a-btn{min-height:48px;flex:0 0 auto}
     .a-result{padding:8px 14px;margin-bottom:5px}
     .a-result-date{margin:14px 0 6px}
@@ -511,6 +512,15 @@
             <p class="a-cap-note" data-i18n="notifyDefaultNote">ブラウザの仕様で、開いたあと画面を一度タップ（クリック）すると音が出るようになります。</p>
             <div class="a-device-row a-volume"><label for="notifyVolume" data-i18n="notificationVolume">音量</label><input id="notifyVolume" type="range" min="0" max="100" step="5" value="100"><output id="notifyVolumeValue">100%</output><button class="a-btn small" type="button" data-act="test-sound" data-i18n="testSound">試しに鳴らす</button></div>
             <p id="notifySync" class="a-sync" role="status">接続確認中…</p>
+            <div id="pushBox" class="a-install">
+              <strong data-i18n="pushTitle">スマホに通知（画面を閉じていても）</strong>
+              <p id="pushText" class="a-cap-note"></p>
+              <div class="a-push-actions">
+                <button class="a-btn small primary" type="button" data-act="push-on" id="pushOn" hidden data-i18n="pushOn">この端末で通知を受け取る</button>
+                <button class="a-btn small" type="button" data-act="push-test" id="pushTest" hidden data-i18n="pushTest">テスト通知を送る</button>
+                <button class="a-btn small" type="button" data-act="push-off" id="pushOff" hidden data-i18n="pushOff">受け取らない</button>
+              </div>
+            </div>
             <div id="adminInstall" class="a-install" hidden>
               <strong data-i18n="installTitle">ホーム画面に追加</strong>
               <p id="adminInstallText" class="a-cap-note"></p>
@@ -613,7 +623,7 @@
 
   const I18N = {
     ja: {
-      adminTitle:'予約管理', adminPassword:'管理者パスワード', login:'ログイン', logout:'ログアウト', logoutConfirm:'ログアウトしますか？', deviceTitle:'通知（この端末）', deviceHelp:'この端末（このブラウザ）だけの設定です。変えるとすぐ反映され、保存は不要です。', notifyDefault:'管理画面を開いたら通知をオンにする', notifyDefaultNote:'ブラウザの仕様で、開いたあと画面を一度タップ（クリック）すると音が出るようになります。', testSound:'試しに鳴らす', installTitle:'ホーム画面に追加', installBtn:'ホーム画面に追加', installPrompt:'この管理画面をアプリのように開けます（緑の熊猫アイコン）。', installIos:'Safari の共有ボタン「□↑」→「ホーム画面に追加」で、アプリのように開けます（緑の熊猫アイコン）。', installMenu:'ブラウザのメニュー「︙」→「ホーム画面に追加」で、アプリのように開けます（緑の熊猫アイコン）。', testSpeech:'通知のテストです。', language:'言語', notificationVolume:'音量',
+      adminTitle:'予約管理', adminPassword:'管理者パスワード', login:'ログイン', logout:'ログアウト', logoutConfirm:'ログアウトしますか？', deviceTitle:'通知（この端末）', deviceHelp:'この端末（このブラウザ）だけの設定です。変えるとすぐ反映され、保存は不要です。', notifyDefault:'管理画面を開いたら通知をオンにする', notifyDefaultNote:'ブラウザの仕様で、開いたあと画面を一度タップ（クリック）すると音が出るようになります。', testSound:'試しに鳴らす', pushTitle:'スマホに通知（画面を閉じていても）', pushOn:'この端末で通知を受け取る', pushOff:'受け取らない', pushTest:'テスト通知を送る', pushStateOn:'この端末で受け取っています。Web予約が入った・変更された・キャンセルされたときに通知します（お客様の名前は表示しません）。', pushStateOff:'Web予約が入ったとき、管理画面を閉じていても、この端末に通知が届きます。お客様の名前は表示しません。', pushNeedHome:'iPhone・iPad では、先にこの管理画面を「ホーム画面に追加」し、ホーム画面のアイコンから開いてから設定してください（iOS 16.4 以降）。', pushUnsupported:'このブラウザは通知に対応していません。', pushDenied:'通知が「許可しない」になっています。端末の設定（iPhone は 設定 → 通知 → 予約管理）で許可してください。', pushTestSent:'テスト通知を送りました。数秒で届きます。', pushTestFail:'テスト通知を送れませんでした。もう一度「受け取る」を押してください。', pushFail:'通知の設定ができませんでした。', installTitle:'ホーム画面に追加', installBtn:'ホーム画面に追加', installPrompt:'この管理画面をアプリのように開けます（緑の熊猫アイコン）。', installIos:'Safari の共有ボタン「□↑」→「ホーム画面に追加」で、アプリのように開けます（緑の熊猫アイコン）。', installMenu:'ブラウザのメニュー「︙」→「ホーム画面に追加」で、アプリのように開けます（緑の熊猫アイコン）。', testSpeech:'通知のテストです。', language:'言語', notificationVolume:'音量',
       tabDay:'予約表', tabList:'一覧・検索', tabSettings:'設定', pickDate:'日付', today:'今日', prevDay:'前の日', nextDay:'次の日',
       stopNow:'飛び込み・今から止める', stopHelp:'今からの時間、Web予約を受け付けません（飛び込みのお客様の対応などに）。', allLanes:'すべての枠',
       newBooking:'＋ 予約を入れる', reservationCount:'予約人数', peopleUnit:'名', reservationTotalTime:'施術時間の合計', nextBooking:'次の予約', firstBooking:'最初の予約', noMore:'本日の予約はすべて終了しました', none:'なし',
@@ -641,7 +651,7 @@
       spokenMenu:n=>`${n}の`
     },
     zh: {
-      adminTitle:'预约管理', adminPassword:'管理员密码', login:'登录', logout:'退出登录', logoutConfirm:'确定要退出登录吗？', deviceTitle:'提醒（本设备）', deviceHelp:'只对这台设备（这个浏览器）有效。改了立即生效，不用保存。', notifyDefault:'打开后台时自动开启提醒', notifyDefaultNote:'由于浏览器的限制，打开后需要先点一下屏幕，才会发出声音。', testSound:'试听', installTitle:'添加到主屏幕', installBtn:'添加到主屏幕', installPrompt:'可以像 App 一样打开这个后台（绿色熊猫图标）。', installIos:'在 Safari 点分享按钮「□↑」→「添加到主屏幕」，就能像 App 一样打开（绿色熊猫图标）。', installMenu:'在浏览器菜单「︙」→「添加到主屏幕」，就能像 App 一样打开（绿色熊猫图标）。', testSpeech:'这是提醒测试。', language:'语言', notificationVolume:'音量',
+      adminTitle:'预约管理', adminPassword:'管理员密码', login:'登录', logout:'退出登录', logoutConfirm:'确定要退出登录吗？', deviceTitle:'提醒（本设备）', deviceHelp:'只对这台设备（这个浏览器）有效。改了立即生效，不用保存。', notifyDefault:'打开后台时自动开启提醒', notifyDefaultNote:'由于浏览器的限制，打开后需要先点一下屏幕，才会发出声音。', testSound:'试听', pushTitle:'手机推送（关着后台也能收到）', pushOn:'这台设备接收通知', pushOff:'不接收', pushTest:'发送测试通知', pushStateOn:'这台设备正在接收。网上有新预约、改约、取消时会通知（不显示客人姓名）。', pushStateOff:'有网上预约时，就算没开后台，这台设备也能收到通知。不显示客人姓名。', pushNeedHome:'iPhone、iPad 需要先把后台「添加到主屏幕」，再从主屏幕的图标打开后设置（iOS 16.4 以上）。', pushUnsupported:'这个浏览器不支持通知。', pushDenied:'通知被设为「不允许」。请到设备的设置里允许（iPhone：设置 → 通知 → 予約管理）。', pushTestSent:'测试通知已发送，几秒内会收到。', pushTestFail:'测试通知发送失败，请重新点「接收」。', pushFail:'通知设置失败。', installTitle:'添加到主屏幕', installBtn:'添加到主屏幕', installPrompt:'可以像 App 一样打开这个后台（绿色熊猫图标）。', installIos:'在 Safari 点分享按钮「□↑」→「添加到主屏幕」，就能像 App 一样打开（绿色熊猫图标）。', installMenu:'在浏览器菜单「︙」→「添加到主屏幕」，就能像 App 一样打开（绿色熊猫图标）。', testSpeech:'这是提醒测试。', language:'语言', notificationVolume:'音量',
       tabDay:'预约表', tabList:'列表・搜索', tabSettings:'设置', pickDate:'日期', today:'今天', prevDay:'前一天', nextDay:'后一天',
       stopNow:'临时来客・从现在占用', stopHelp:'从现在开始的一段时间内不接受网上预约（例如接待临时上门的顾客时）。', allLanes:'所有枠',
       newBooking:'＋ 添加预约', reservationCount:'预约人数', peopleUnit:'人', reservationTotalTime:'施术时间合计', nextBooking:'下一位预约', firstBooking:'第一位预约', noMore:'今天的预约已全部结束', none:'无',
@@ -739,7 +749,7 @@
     return e.detail ? `${base} ${e.detail}` : base;
   }
   async function login(){ $('err').textContent=''; try{ await post('/api/login',{password:$('pw').value}); }catch(e){ $('err').textContent=loginErrorMessage(e); return; } $('pw').value=''; showApp(); }
-  function showApp(){ $('login').hidden=true; $('app').hidden=false; setPattern(document.querySelector('.a-tabs [aria-selected="true"]')?.dataset.tab||'day'); if(!$('date').value) $('date').value=today(); applyAdminLanguage(); render().catch(handleAdminLoadError); pollReservationEvents(); }
+  function showApp(){ $('login').hidden=true; $('app').hidden=false; setPattern(document.querySelector('.a-tabs [aria-selected="true"]')?.dataset.tab||'day'); if(!$('date').value) $('date').value=(typeof urlDate==='function'&&urlDate())||today(); applyAdminLanguage(); render().catch(handleAdminLoadError); pollReservationEvents(); }
   function showLogin(){ $('login').hidden=false; $('app').hidden=true; setPattern('login'); }
   function handleAdminLoadError(e){
     console.error('admin load failed',e);
@@ -1194,6 +1204,9 @@
       case 'login': return login();
       case 'logout': if(!confirm(t('logoutConfirm'))) return; return logout();
       case 'test-sound': return testSound();
+      case 'push-on': return pushOn();
+      case 'push-off': return pushOff();
+      case 'push-test': return pushTest();
       case 'install-app': if(window.PWA) window.PWA.install().then(renderAdminInstall); return;
       case 'lang': return setAdminLanguage(el.dataset.lang);
       case 'export': return exportAppointments();
@@ -1430,6 +1443,7 @@
     document.getElementById('soundControls').setAttribute('aria-label',adminLanguage==='ja'?'予約通知の音声設定':'预约语音提醒设置');
     try { renderSyncStatus(); } catch {}
     try { renderAdminInstall(); } catch {}
+    try { if(!$('app').hidden){ renderPush(); syncPush(); } } catch {}
   }
   notifyToggle.addEventListener('click',()=>{
     if(!('speechSynthesis' in window)){
@@ -1475,6 +1489,59 @@
     document.addEventListener('pointerdown',firstGesture,true);
     document.addEventListener('keydown',firstGesture,true);
   }
+  // ---- Push notifications to this device (sw.js shows them) ----
+  let pushSub=null;
+  function pushSupported(){ return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window; }
+  function isIOSDevice(){ return /iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1); }
+  function isStandalone(){ return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true; }
+  function deviceLabel(){ const u=navigator.userAgent; return /iPad/.test(u)?'iPad':/iPhone/.test(u)?'iPhone':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':'Browser'; }
+  function b64uToBytes(s){ const b=atob((s+'==='.slice((s.length+3)%4)).replace(/-/g,'+').replace(/_/g,'/')); return Uint8Array.from(b,c=>c.charCodeAt(0)); }
+  async function pushRegistration(){ return navigator.serviceWorker.register('/sw.js',{scope:'/'}).then(()=>navigator.serviceWorker.ready); }
+  async function renderPush(msg){
+    const text=$('pushText'); if(!text) return;
+    const show=(on,test,off)=>{ $('pushOn').hidden=!on; $('pushTest').hidden=!test; $('pushOff').hidden=!off; };
+    if(!pushSupported()){ show(false,false,false); text.textContent=t(isIOSDevice()&&!isStandalone()?'pushNeedHome':'pushUnsupported'); return; }
+    if(Notification.permission==='denied'){ show(false,false,false); text.textContent=t('pushDenied'); return; }
+    try{ const reg=await pushRegistration(); pushSub=await reg.pushManager.getSubscription(); }catch{ pushSub=null; }
+    show(!pushSub,!!pushSub,!!pushSub);
+    text.textContent=msg||t(pushSub?'pushStateOn':'pushStateOff');
+  }
+  async function savePushSub(sub){
+    const j=sub.toJSON();
+    await post('/api/admin/push',{action:'subscribe',lang:adminLanguage,label:deviceLabel(),subscription:{endpoint:j.endpoint,keys:j.keys}});
+  }
+  async function pushOn(){
+    try{
+      const perm=await Notification.requestPermission();
+      if(perm!=='granted') return renderPush(t(perm==='denied'?'pushDenied':'pushStateOff'));
+      const info=await api('/api/admin/push');
+      const reg=await pushRegistration();
+      let sub=await reg.pushManager.getSubscription();
+      if(!sub) sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uToBytes(info.publicKey)});
+      await savePushSub(sub);
+      await renderPush();
+      await pushTest();
+    }catch(e){ console.error(e); renderPush(t('pushFail')); }
+  }
+  async function pushOff(){
+    try{
+      const reg=await pushRegistration(); const sub=await reg.pushManager.getSubscription();
+      if(sub){ await post('/api/admin/push',{action:'unsubscribe',endpoint:sub.endpoint}).catch(()=>{}); await sub.unsubscribe(); }
+    }catch(e){ console.error(e); }
+    renderPush();
+  }
+  async function pushTest(){
+    try{
+      const reg=await pushRegistration(); const sub=await reg.pushManager.getSubscription(); if(!sub) return renderPush();
+      await post('/api/admin/push',{action:'test',endpoint:sub.endpoint});
+      renderPush(t('pushTestSent'));
+    }catch(e){ renderPush(t('pushTestFail')); }
+  }
+  // Keep the server's copy in step (language, or if the database lost it).
+  async function syncPush(){ if(!pushSupported()||Notification.permission!=='granted') return; try{ const reg=await pushRegistration(); const sub=await reg.pushManager.getSubscription(); if(sub) await savePushSub(sub); }catch{} }
+  if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message',e=>{
+    if(e.data&&e.data.type==='open-date'&&/^\d{4}-\d{2}-\d{2}$/.test(e.data.date||'')){ document.querySelector('[data-tab="day"]')?.click(); gotoDate(e.data.date); }
+  });
   function renderAdminInstall(){
     const box=$('adminInstall'); if(!box) return;
     const mode=window.PWA?window.PWA.mode():'none';
@@ -1569,7 +1636,8 @@
   setInterval(refreshAdminScheduleSilently,60000);
 
   applyAdminLanguage();
-  (async function(){ try{ D=await api('/api/admin/data'); $('date').value=D.today; showApp(); }catch(e){ showLogin(); } })();
+  function urlDate(){ const d=new URLSearchParams(location.search).get('date'); return /^\d{4}-\d{2}-\d{2}$/.test(d||'')?d:''; }
+  (async function(){ try{ D=await api('/api/admin/data'); $('date').value=urlDate()||D.today; showApp(); }catch(e){ showLogin(); } })();
 </script>
 <script src="dye.js"></script>
   <script src="pwa.js" defer></script>
