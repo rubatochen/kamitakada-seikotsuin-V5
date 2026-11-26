@@ -30,8 +30,8 @@ self.addEventListener('push', event => {
   const title = data.title || '上高田整骨院';
   event.waitUntil(self.registration.showNotification(title, {
     body: data.body || '',
-    icon: '/images/admin-icon-192.png',
-    badge: '/images/admin-icon-192.png',
+    icon: '/images/icon-192.png',
+    badge: '/images/badge-96.png',
     tag: data.tag || undefined,
     renotify: !!data.tag,
     data: { url: data.url || '/admin.html' },
