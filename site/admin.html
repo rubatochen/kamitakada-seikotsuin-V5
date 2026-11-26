@@ -6,6 +6,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>予約管理 | 上高田整骨院</title>
   <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="images/admin-apple-touch-icon.png">
+  <link rel="manifest" href="/manifest-admin.webmanifest">
+  <meta name="theme-color" content="#1c1c1c">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="予約管理">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
@@ -334,6 +341,9 @@
     .a-volume input[type=range]{flex:1;min-width:140px;accent-color:var(--kincha)}
     .a-volume output{font-size:13px;color:var(--nezumi);min-width:40px;text-align:right}
     #devicePanel .a-sync{margin:10px 0 0}
+    .a-install{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}
+    .a-install strong{font-size:14px}
+    .a-install .a-cap-note{margin:4px 0 8px}
     .a-search .a-btn{min-height:48px;flex:0 0 auto}
     .a-result{padding:8px 14px;margin-bottom:5px}
     .a-result-date{margin:14px 0 6px}
@@ -501,6 +511,11 @@
             <p class="a-cap-note" data-i18n="notifyDefaultNote">ブラウザの仕様で、開いたあと画面を一度タップ（クリック）すると音が出るようになります。</p>
             <div class="a-device-row a-volume"><label for="notifyVolume" data-i18n="notificationVolume">音量</label><input id="notifyVolume" type="range" min="0" max="100" step="5" value="100"><output id="notifyVolumeValue">100%</output><button class="a-btn small" type="button" data-act="test-sound" data-i18n="testSound">試しに鳴らす</button></div>
             <p id="notifySync" class="a-sync" role="status">接続確認中…</p>
+            <div id="adminInstall" class="a-install" hidden>
+              <strong data-i18n="installTitle">ホーム画面に追加</strong>
+              <p id="adminInstallText" class="a-cap-note"></p>
+              <button class="a-btn small" type="button" id="adminInstallBtn" data-act="install-app" data-i18n="installBtn" hidden>ホーム画面に追加</button>
+            </div>
           </section>
         </div>
         <div class="a-col">
@@ -598,7 +613,7 @@
 
   const I18N = {
     ja: {
-      adminTitle:'予約管理', adminPassword:'管理者パスワード', login:'ログイン', logout:'ログアウト', logoutConfirm:'ログアウトしますか？', deviceTitle:'通知（この端末）', deviceHelp:'この端末（このブラウザ）だけの設定です。変えるとすぐ反映され、保存は不要です。', notifyDefault:'管理画面を開いたら通知をオンにする', notifyDefaultNote:'ブラウザの仕様で、開いたあと画面を一度タップ（クリック）すると音が出るようになります。', testSound:'試しに鳴らす', testSpeech:'通知のテストです。', language:'言語', notificationVolume:'音量',
+      adminTitle:'予約管理', adminPassword:'管理者パスワード', login:'ログイン', logout:'ログアウト', logoutConfirm:'ログアウトしますか？', deviceTitle:'通知（この端末）', deviceHelp:'この端末（このブラウザ）だけの設定です。変えるとすぐ反映され、保存は不要です。', notifyDefault:'管理画面を開いたら通知をオンにする', notifyDefaultNote:'ブラウザの仕様で、開いたあと画面を一度タップ（クリック）すると音が出るようになります。', testSound:'試しに鳴らす', installTitle:'ホーム画面に追加', installBtn:'ホーム画面に追加', installPrompt:'この管理画面をアプリのように開けます（緑の熊猫アイコン）。', installIos:'Safari の共有ボタン「□↑」→「ホーム画面に追加」で、アプリのように開けます（緑の熊猫アイコン）。', installMenu:'ブラウザのメニュー「︙」→「ホーム画面に追加」で、アプリのように開けます（緑の熊猫アイコン）。', testSpeech:'通知のテストです。', language:'言語', notificationVolume:'音量',
       tabDay:'予約表', tabList:'一覧・検索', tabSettings:'設定', pickDate:'日付', today:'今日', prevDay:'前の日', nextDay:'次の日',
       stopNow:'飛び込み・今から止める', stopHelp:'今からの時間、Web予約を受け付けません（飛び込みのお客様の対応などに）。', allLanes:'すべての枠',
       newBooking:'＋ 予約を入れる', reservationCount:'予約人数', peopleUnit:'名', reservationTotalTime:'施術時間の合計', nextBooking:'次の予約', firstBooking:'最初の予約', noMore:'本日の予約はすべて終了しました', none:'なし',
@@ -626,7 +641,7 @@
       spokenMenu:n=>`${n}の`
     },
     zh: {
-      adminTitle:'预约管理', adminPassword:'管理员密码', login:'登录', logout:'退出登录', logoutConfirm:'确定要退出登录吗？', deviceTitle:'提醒（本设备）', deviceHelp:'只对这台设备（这个浏览器）有效。改了立即生效，不用保存。', notifyDefault:'打开后台时自动开启提醒', notifyDefaultNote:'由于浏览器的限制，打开后需要先点一下屏幕，才会发出声音。', testSound:'试听', testSpeech:'这是提醒测试。', language:'语言', notificationVolume:'音量',
+      adminTitle:'预约管理', adminPassword:'管理员密码', login:'登录', logout:'退出登录', logoutConfirm:'确定要退出登录吗？', deviceTitle:'提醒（本设备）', deviceHelp:'只对这台设备（这个浏览器）有效。改了立即生效，不用保存。', notifyDefault:'打开后台时自动开启提醒', notifyDefaultNote:'由于浏览器的限制，打开后需要先点一下屏幕，才会发出声音。', testSound:'试听', installTitle:'添加到主屏幕', installBtn:'添加到主屏幕', installPrompt:'可以像 App 一样打开这个后台（绿色熊猫图标）。', installIos:'在 Safari 点分享按钮「□↑」→「添加到主屏幕」，就能像 App 一样打开（绿色熊猫图标）。', installMenu:'在浏览器菜单「︙」→「添加到主屏幕」，就能像 App 一样打开（绿色熊猫图标）。', testSpeech:'这是提醒测试。', language:'语言', notificationVolume:'音量',
       tabDay:'预约表', tabList:'列表・搜索', tabSettings:'设置', pickDate:'日期', today:'今天', prevDay:'前一天', nextDay:'后一天',
       stopNow:'临时来客・从现在占用', stopHelp:'从现在开始的一段时间内不接受网上预约（例如接待临时上门的顾客时）。', allLanes:'所有枠',
       newBooking:'＋ 添加预约', reservationCount:'预约人数', peopleUnit:'人', reservationTotalTime:'施术时间合计', nextBooking:'下一位预约', firstBooking:'第一位预约', noMore:'今天的预约已全部结束', none:'无',
@@ -1179,6 +1194,7 @@
       case 'login': return login();
       case 'logout': if(!confirm(t('logoutConfirm'))) return; return logout();
       case 'test-sound': return testSound();
+      case 'install-app': if(window.PWA) window.PWA.install().then(renderAdminInstall); return;
       case 'lang': return setAdminLanguage(el.dataset.lang);
       case 'export': return exportAppointments();
       case 'day': return gotoDate(addDays($('date').value||today(),Number(el.dataset.n)));
@@ -1413,6 +1429,7 @@
     notifyToggle.setAttribute('aria-pressed',String(notificationsEnabled));
     document.getElementById('soundControls').setAttribute('aria-label',adminLanguage==='ja'?'予約通知の音声設定':'预约语音提醒设置');
     try { renderSyncStatus(); } catch {}
+    try { renderAdminInstall(); } catch {}
   }
   notifyToggle.addEventListener('click',()=>{
     if(!('speechSynthesis' in window)){
@@ -1458,6 +1475,15 @@
     document.addEventListener('pointerdown',firstGesture,true);
     document.addEventListener('keydown',firstGesture,true);
   }
+  function renderAdminInstall(){
+    const box=$('adminInstall'); if(!box) return;
+    const mode=window.PWA?window.PWA.mode():'none';
+    box.hidden=(mode==='installed'||mode==='none');
+    if(box.hidden) return;
+    $('adminInstallText').textContent=t(mode==='prompt'?'installPrompt':mode==='ios'?'installIos':'installMenu');
+    $('adminInstallBtn').hidden=mode!=='prompt';
+  }
+  window.addEventListener('load',()=>{ if(window.PWA){ window.PWA.onChange(renderAdminInstall); renderAdminInstall(); } });
   function testSound(){
     unlockGentleAudio();
     setTimeout(()=>{
@@ -1546,5 +1572,6 @@
   (async function(){ try{ D=await api('/api/admin/data'); $('date').value=D.today; showApp(); }catch(e){ showLogin(); } })();
 </script>
 <script src="dye.js"></script>
+  <script src="pwa.js" defer></script>
 </body>
 </html>

@@ -19,3 +19,16 @@
   X-Robots-Tag: noindex
 /manage
   X-Robots-Tag: noindex
+
+# Home-screen app (PWA): the service worker must always be fresh.
+/sw.js
+  Cache-Control: no-cache
+  Service-Worker-Allowed: /
+/manifest.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: no-cache
+/manifest-admin.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: no-cache
+/offline.html
+  X-Robots-Tag: noindex
