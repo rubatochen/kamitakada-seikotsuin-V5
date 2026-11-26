@@ -673,7 +673,15 @@
   function laneLabel(id){ return laneById(id)?.name || id || ''; }
   const MENU_COLORS=['#1c1c1c','#4f7f3a','#8a6a3f','#3f5f7f','#7a3f5f','#5f5f2f'];
   const MENU_BG=['#ffffff','#eef4e8','#f6efe4','#e9eff5','#f4e9ef','#f2f2e4'];
-  function menuColor(id){ const i=Math.max(0,(D?.menus||[]).findIndex(m=>m.id===id)); return {c:MENU_COLORS[i%MENU_COLORS.length], bg:MENU_BG[i%MENU_BG.length]}; }
+  // Night: dark card, light accent (same bamboo green as the rest of the site).
+  const MENU_COLORS_NIGHT=['#c9cac4','#9cc47f','#c9a66b','#8fb0d0','#c98fae','#b5b56a'];
+  const MENU_BG_NIGHT=['#22231f','#1f281b','#29241c','#1c232a','#2a1f25','#26261b'];
+  function menuColor(id){
+    const i=Math.max(0,(D?.menus||[]).findIndex(m=>m.id===id));
+    const night=document.body.classList.contains('night-mode');
+    const C=night?MENU_COLORS_NIGHT:MENU_COLORS, B=night?MENU_BG_NIGHT:MENU_BG;
+    return {c:C[i%C.length], bg:B[i%B.length]};
+  }
 
   // ------------------------------------------------------------ api / ui helpers
   async function api(path,opt={}){
@@ -1224,7 +1232,13 @@
   // Keep the "now" line and the "next booking" card current.
   setInterval(()=>{ if(D && !$('app').hidden && $('date').value===today()){ renderTimeline(); renderSummary(); } },60000);
 
-  function updateAdminTheme(){ const m=nowMin(); document.body.classList.toggle('night-mode',!(m>=540&&m<1140)); }
+  function updateAdminTheme(){
+    const m=nowMin(); const night=!(m>=540&&m<1140);
+    if(document.body.classList.contains('night-mode')===night) return;
+    document.body.classList.toggle('night-mode',night);
+    // Card colours are set per booking, so redraw the day when the theme flips.
+    try{ if(typeof D!=='undefined'&&D&&!$('app').hidden) renderTimeline(); }catch{}
+  }
   updateAdminTheme(); setInterval(updateAdminTheme,60000);
 
   // Background event feed contains only date/time/type (never patient data).
