@@ -58,7 +58,37 @@
     .reserve-date-btn:hover:not(:disabled){background:var(--soft);border-color:var(--green);transform:translateY(-1px)}
     .reserve-date-btn:focus-visible{outline:3px solid rgba(33,131,111,.18);outline-offset:2px}
     .reserve-date-btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
-    .reserve-date-label{text-align:center;font-weight:800;color:var(--ink);font-size:17px}
+    .reserve-date-pick{position:relative;display:flex;justify-content:center}
+    .reserve-date-label{text-align:center;font-weight:800;color:var(--ink);font-size:17px;font-family:inherit;background:none;border:0;border-bottom:1.5px dashed var(--edge);border-radius:0;padding:6px 4px 4px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+    .reserve-date-label::after{content:"";width:18px;height:18px;flex:0 0 auto;background:currentColor;opacity:.75;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E") center/contain no-repeat}
+    .reserve-date-label:hover,.reserve-date-label[aria-expanded="true"]{border-bottom-color:var(--green)}
+    .reserve-date-label:focus-visible{outline:3px solid rgba(33,131,111,.25);outline-offset:3px;border-radius:6px}
+    /* Calendar popover: only today … +14 days can be chosen */
+    .reserve-cal{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:30;width:min(340px,calc(100vw - 48px));padding:14px 14px 12px;border:1px solid var(--edge);border-radius:14px;background:var(--paper);box-shadow:0 16px 40px rgba(0,0,0,.16)}
+    .reserve-cal[hidden]{display:none}
+    .reserve-cal-head{display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 10px;font-weight:800;color:var(--ink);font-size:14px}
+    .reserve-cal-head small{font-weight:500;color:var(--muted);font-size:12px}
+    .reserve-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+    .reserve-cal-wd{text-align:center;font-size:11px;font-weight:700;color:var(--muted);padding:2px 0 4px}
+    .reserve-cal-wd.sun{color:#b5523b}.reserve-cal-wd.sat{color:#3d6a9e}
+    .reserve-cal-day{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;border:1px solid transparent;border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer;padding:0}
+    .reserve-cal-day small{font-size:9.5px;font-weight:600;line-height:1;margin-top:2px;color:var(--muted)}
+    .reserve-cal-day:hover:not(:disabled){border-color:var(--green);background:var(--soft)}
+    .reserve-cal-day.is-today small{color:var(--green-dark)}
+    .reserve-cal-day.is-selected{background:var(--green-dark);color:#fff;border-color:var(--green-dark)}
+    .reserve-cal-day.is-selected small{color:rgba(255,255,255,.85)}
+    .reserve-cal-day:disabled{cursor:default;color:var(--muted);opacity:.38;font-weight:500}
+    .reserve-cal-day.is-closed:disabled{opacity:.7;background:repeating-linear-gradient(135deg,transparent 0 5px,rgba(0,0,0,.05) 5px 6px)}
+    .reserve-cal-day.is-closed small{color:#b5523b}
+    .reserve-cal-legend{display:flex;justify-content:center;gap:14px;margin-top:10px;font-size:11px;color:var(--muted)}
+    .reserve-closed-jump{display:block;margin:12px auto 0;min-height:40px;padding:0 16px;border:1.5px solid currentColor;border-radius:999px;background:none;color:inherit;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+    .reserve-closed-notice strong{display:block;margin-bottom:2px}
+    /* Closed day: a sleeping panda instead of a plain red warning */
+    #pauseNotice.reserve-closed-notice{background:var(--soft);border-color:var(--edge);color:var(--muted);padding:14px 18px 22px}
+    #pauseNotice.reserve-closed-notice strong{color:var(--ink);font-size:17px}
+    #pauseNotice .reserve-closed-jump{color:var(--green-dark);border-color:var(--green-dark);background:var(--paper)}
+    #pauseNotice .reserve-closed-jump:hover{background:var(--green-dark);color:#fff}
+    .reserve-closed-panda{display:block;width:150px;height:auto;margin:0 auto 6px}
     .reserve-date-meta{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;margin:8px 0 12px;color:var(--muted);font-size:12px;line-height:1.6}
     .reserve-date-meta strong{color:var(--ink);font-weight:700}
 
@@ -243,6 +273,17 @@
     body.reserve-page.night-mode .reserve-progress span:first-child{box-shadow:inset 0 0 0 1px #3e5130}
     body.reserve-page.night-mode .reserve-closed-notice{background:#2a201c;border-color:#4a352d;color:#e6ac92}
     body.reserve-page.night-mode .reserve-closed-notice strong{color:#f0bfa8}
+    body.reserve-page.night-mode #pauseNotice.reserve-closed-notice{background:#1d1d1c;border-color:#33342f;color:#a6a8a2}
+    body.reserve-page.night-mode #pauseNotice.reserve-closed-notice strong{color:#ecebe6}
+    body.reserve-page.night-mode #pauseNotice .reserve-closed-jump{color:#9cc47f;border-color:#9cc47f;background:transparent}
+    body.reserve-page.night-mode #pauseNotice .reserve-closed-jump:hover{background:#9cc47f;color:#10140d}
+    body.reserve-page.night-mode .reserve-closed-panda{filter:brightness(.92) drop-shadow(0 0 .6px #d8d9d3) drop-shadow(0 0 .6px #d8d9d3)}
+    body.reserve-page.night-mode .reserve-cal{box-shadow:0 16px 40px rgba(0,0,0,.5)}
+    body.reserve-page.night-mode .reserve-cal-day.is-selected{background:#9cc47f;border-color:#9cc47f;color:#10140d}
+    body.reserve-page.night-mode .reserve-cal-day.is-selected small{color:#10140d}
+    body.reserve-page.night-mode .reserve-cal-day.is-closed:disabled{background:repeating-linear-gradient(135deg,transparent 0 5px,rgba(255,255,255,.06) 5px 6px)}
+    body.reserve-page.night-mode .reserve-cal-wd.sun,body.reserve-page.night-mode .reserve-cal-day.is-closed small{color:#e6ac92}
+    body.reserve-page.night-mode .reserve-cal-wd.sat{color:#8fb0d0}
     body.reserve-page.night-mode .reserve-info-note{background:#232421;color:#a6a8a2}
     body.reserve-page.night-mode .reserve-required{color:#e6ac92}
     body.reserve-page.night-mode .reserve-privacy a{color:#9cc47f}
@@ -309,7 +350,10 @@
             <h2 class="reserve-section-title"><span class="num">1</span><span data-i18n="reserve.dateTitle">予約日・時間</span></h2>
             <div class="reserve-date-row">
               <button id="prev" class="reserve-date-btn" type="button" aria-label="前の日">‹</button>
-              <div id="dateLabel" class="reserve-date-label"></div>
+              <div class="reserve-date-pick">
+                <button id="dateLabel" class="reserve-date-label" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="datePicker"></button>
+                <div id="datePicker" class="reserve-cal" role="dialog" aria-modal="false" hidden></div>
+              </div>
               <button id="next" class="reserve-date-btn" type="button" aria-label="次の日">›</button>
             </div>
             <p class="reserve-date-meta">
@@ -319,6 +363,7 @@
             </p>
 
 
+            <div id="pauseNotice" class="reserve-closed-notice" style="display:none"><img class="reserve-closed-panda" src="images/panda-sleep.svg" width="150" height="128" alt=""><strong id="closedTitle"></strong><span id="closedText"></span><button type="button" id="closedJump" class="reserve-closed-jump" hidden></button></div>
             <div id="unavailableInfo" class="reserve-notice reserve-unavailable" style="display:none"></div>
             <p id="availabilityLoading" class="reserve-loading" role="status" aria-live="polite" data-i18n="reserve.loading">予約可能な時間を確認しています…</p>
 
@@ -346,7 +391,7 @@
               <p id="durationSummary" class="reserve-field-help"></p>
             </div>
 
-            <div id="pauseNotice" class="reserve-closed-notice" style="display:none"><strong data-i18n="reserve.pausedTitle">現在、臨時休業中です。</strong><span id="pauseNoticeText" data-i18n="reserve.pausedHelp">再開予定日以降の日付をご確認ください。</span></div>
+
           </section>
 
           <section id="reserveInfoSection" class="reserve-card-section">
@@ -413,11 +458,11 @@
   <script>
     const reserveI18n = {
       ja: {
-        siteName:'上高田整骨院', menuTitle:'メニュー', menuHelp:'ご希望の施術をお選びください', menuMinutes:(m)=>`施術 約${m}分`, menuNotice:(h)=>`${h}時間前までのご予約が必要です`, tooSoon:(h)=>`このメニューは${h}時間前までのご予約が必要です。別の時間をお選びください。`, reservationOnly:'完全予約制', dayClosed:'休診日',  stepMenuShort:'メニュー', stepDateShort:'日時', stepExtShort:'延長', stepInfoShort:'お客様情報', extNone:'なし', extLabel:(n,price)=>price?`${n}分延長　＋${price.toLocaleString('ja-JP')}円`:`${n}分延長`, back:'← トップへ戻る', title:'Web予約', subtitle:'ご希望の日付と開始時間を選択してください。', step1:'1 日時', step2:'2 延長', step3:'3 お客様情報', loading:'予約可能な時間を確認しています…', extensionHelp:'ご希望の場合は延長時間を選択してください', requestNote:'※ご要望に添えない場合があります。', dateTitle:'予約日・時間', hoursLabel:'営業時間', receptionLabel:'予約受付', receptionValue:'本日から14日先まで', dateHelp:'14日先まで予約できます', timeLabel:'予約時間', duration:'', timeHelp:'予約時間から5分経過してもご来院がない場合、スタッフの判断により予約をキャンセルする場合があります。', extensionLabel:'延長施術', ext0:'なし', ext10:'10分延長　＋800円', ext20:'20分延長　＋1,600円', ext30:'30分延長　＋2,400円', summaryFormat:(actual)=>`施術時間：約${actual}分程度　※受付・問診の状況により前後する場合があります。`, rulesTitle:'ご予約について', rule1:'予約済み・不可予約時間と重なる時間は選択できません。', rule2:'予約時間から5分経過してもご来院がない場合、スタッフの判断により予約をキャンセルする場合があります。', rule3:'予約の変更・キャンセルは予約管理ページからお手続きいただけます。ご不明な場合はLINEまたはお電話でお問い合わせください。', infoTitle:'お客様情報', name:'お名前', required:'必須', optional:'任意', remember:'この端末に保存して、次回から自動で入力する', rememberNote:'前回の内容を入力しました。変更があれば書き直してください。', forget:'保存した情報を消去', installTitle:'ホーム画面に追加すると、次回からすぐ開けます', installBtn:'ホーム画面に追加', installIos:'画面下（iPadは右上）の共有ボタン「□↑」を押し、「ホーム画面に追加」を選んでください。', installMenu:'ブラウザのメニュー「︙」から「ホーム画面に追加」または「アプリをインストール」を選んでください。', installPrompt:'ボタンを押すと、熊猫のアイコンがホーム画面に追加されます。', forgotten:'この端末に保存した情報を消去しました。', namePlaceholder:'お名前を入力してください', phone:'電話番号', phonePlaceholder:'090-1234-5678', phoneHelp:'例：090-1234-5678', email:'メールアドレス', emailPlaceholder:'メールアドレスを入力してください', note:'備考', notePlaceholder:'症状やご要望があればご記入ください', submit:'この内容で予約する', privacy:'ご入力いただいた情報は、予約の管理とご連絡のためにのみ使用します。予約の送信により、',privacyLink:'プライバシーポリシーに同意したものとします。', successTitle:'予約を受け付けました', successMain:'ご予約ありがとうございます。', manageNote:'予約の変更・キャンセルは下のボタンから行えます。', manageButton:'予約を変更・キャンセルする', home:'トップへ戻る', footer:'ご不明な点がありましたら、お電話でお問い合わせください。', unavailable:'予約できない時間', pausedTitle:'現在、臨時休業中です。', reopeningLabel:'再開予定日', pausedHelp:'再開予定日以降の日付をご確認ください。', noReception:'この日は予約を受け付けていません。', past:'過去の日付は予約できません。', loadError:'予約枠を取得できませんでした。しばらくしてから再度お試しください。', selectTime:'時間を選択してください。', timeUnavailableAfterExtension:'延長時間の変更により、選択した時間は予約できなくなりました。別の開始時間を選択してください。', booked:'その時間は予約済みです。', notAvailable:'その時間は予約できません。', phoneError:'電話番号の形式が正しくありません。例：090-1234-5678', reserveError:'予約できませんでした。', dateFormat:(d)=>`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日（${'日月火水木金土'[d.getDay()]}）`, successFormat:(date,time,occupied)=>`${date} ${time} の予約を受け付けました。`, successLabel:'ご予約内容', successMinutes:(m)=>`${m}分`},
+        siteName:'上高田整骨院', menuTitle:'メニュー', menuHelp:'ご希望の施術をお選びください', menuMinutes:(m)=>`施術 約${m}分`, menuNotice:(h)=>`${h}時間前までのご予約が必要です`, tooSoon:(h)=>`このメニューは${h}時間前までのご予約が必要です。別の時間をお選びください。`, reservationOnly:'完全予約制', dayClosed:'休診日',  stepMenuShort:'メニュー', stepDateShort:'日時', stepExtShort:'延長', stepInfoShort:'お客様情報', extNone:'なし', extLabel:(n,price)=>price?`${n}分延長　＋${price.toLocaleString('ja-JP')}円`:`${n}分延長`, back:'← トップへ戻る', title:'Web予約', subtitle:'ご希望の日付と開始時間を選択してください。', step1:'1 日時', step2:'2 延長', step3:'3 お客様情報', loading:'予約可能な時間を確認しています…', extensionHelp:'ご希望の場合は延長時間を選択してください', requestNote:'※ご要望に添えない場合があります。', dateTitle:'予約日・時間', hoursLabel:'営業時間', receptionLabel:'予約受付', receptionValue:'本日から14日先まで', dateHelp:'14日先まで予約できます', timeLabel:'予約時間', duration:'', timeHelp:'予約時間から5分経過してもご来院がない場合、スタッフの判断により予約をキャンセルする場合があります。', extensionLabel:'延長施術', ext0:'なし', ext10:'10分延長　＋800円', ext20:'20分延長　＋1,600円', ext30:'30分延長　＋2,400円', summaryFormat:(actual)=>`施術時間：約${actual}分程度　※受付・問診の状況により前後する場合があります。`, rulesTitle:'ご予約について', rule1:'予約済み・不可予約時間と重なる時間は選択できません。', rule2:'予約時間から5分経過してもご来院がない場合、スタッフの判断により予約をキャンセルする場合があります。', rule3:'予約の変更・キャンセルは予約管理ページからお手続きいただけます。ご不明な場合はLINEまたはお電話でお問い合わせください。', infoTitle:'お客様情報', name:'お名前', required:'必須', optional:'任意', remember:'この端末に保存して、次回から自動で入力する', rememberNote:'前回の内容を入力しました。変更があれば書き直してください。', forget:'保存した情報を消去', installTitle:'ホーム画面に追加すると、次回からすぐ開けます', installBtn:'ホーム画面に追加', installIos:'画面下（iPadは右上）の共有ボタン「□↑」を押し、「ホーム画面に追加」を選んでください。', installMenu:'ブラウザのメニュー「︙」から「ホーム画面に追加」または「アプリをインストール」を選んでください。', installPrompt:'ボタンを押すと、熊猫のアイコンがホーム画面に追加されます。', forgotten:'この端末に保存した情報を消去しました。', namePlaceholder:'お名前を入力してください', phone:'電話番号', phonePlaceholder:'090-1234-5678', phoneHelp:'例：090-1234-5678', email:'メールアドレス', emailPlaceholder:'メールアドレスを入力してください', note:'備考', notePlaceholder:'症状やご要望があればご記入ください', submit:'この内容で予約する', privacy:'ご入力いただいた情報は、予約の管理とご連絡のためにのみ使用します。予約の送信により、',privacyLink:'プライバシーポリシーに同意したものとします。', successTitle:'予約を受け付けました', successMain:'ご予約ありがとうございます。', manageNote:'予約の変更・キャンセルは下のボタンから行えます。', manageButton:'予約を変更・キャンセルする', home:'トップへ戻る', footer:'ご不明な点がありましたら、お電話でお問い合わせください。', unavailable:'予約できない時間', pausedTitle:'この日は臨時休業です。', pausedFrom:(d)=>`${d}から予約を受け付けます。`, holidayTitle:'この日は休診日です。', holidayHelp:'別の日をお選びください。', jumpTo:(d)=>`${d}の予約を見る`, noOpenDay:'14日先まで予約できる日がありません。お電話でお問い合わせください。', calTitle:'日付を選ぶ', calRange:'本日から14日先まで', calToday:'今日', calClosed:'休', calWeek:'日月火水木金土', calPick:'日付をカレンダーから選ぶ', calMonthShort:(d)=>`${d.getMonth()+1}月`, shortDate:(d)=>`${d.getMonth()+1}月${d.getDate()}日（${'日月火水木金土'[d.getDay()]}）`, calMonth:(d)=>`${d.getFullYear()}年${d.getMonth()+1}月`, reopeningLabel:'再開予定日', pausedHelp:'再開予定日以降の日付をご確認ください。', noReception:'この日は予約を受け付けていません。', past:'過去の日付は予約できません。', loadError:'予約枠を取得できませんでした。しばらくしてから再度お試しください。', selectTime:'時間を選択してください。', timeUnavailableAfterExtension:'延長時間の変更により、選択した時間は予約できなくなりました。別の開始時間を選択してください。', booked:'その時間は予約済みです。', notAvailable:'その時間は予約できません。', phoneError:'電話番号の形式が正しくありません。例：090-1234-5678', reserveError:'予約できませんでした。', dateFormat:(d)=>`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日（${'日月火水木金土'[d.getDay()]}）`, successFormat:(date,time,occupied)=>`${date} ${time} の予約を受け付けました。`, successLabel:'ご予約内容', successMinutes:(m)=>`${m}分`},
       zh: {
-        siteName:'上高田整骨院', menuTitle:'项目', menuHelp:'请选择您需要的施术项目', menuMinutes:(m)=>`施术约 ${m} 分钟`, menuNotice:(h)=>`需提前 ${h} 小时预约`, tooSoon:(h)=>`该项目需提前 ${h} 小时预约，请选择其他时间。`, reservationOnly:'完全预约制', dayClosed:'休息日',  stepMenuShort:'项目', stepDateShort:'日期时间', stepExtShort:'延长', stepInfoShort:'客户信息', extNone:'无', extLabel:(n,price)=>price?`延长 ${n} 分钟　＋${price.toLocaleString('ja-JP')} 日元`:`延长 ${n} 分钟`, back:'← 返回首页', title:'网上预约', subtitle:'请选择您希望的日期和开始时间。', step1:'1 日期时间', step2:'2 延长', step3:'3 客户信息', loading:'正在确认可预约时间…', extensionHelp:'如有需要，请选择延长时间', requestNote:'※部分要求可能无法满足。', dateTitle:'预约日期与时间', hoursLabel:'营业时间', receptionLabel:'预约范围', receptionValue:'今天起14天内', dateHelp:'最多可预约未来14天', timeLabel:'预约时间', duration:'', timeHelp:'预约时间超过5分钟仍未到院时，工作人员可能会根据情况取消预约。', extensionLabel:'延长治疗', ext0:'不延长', ext10:'延长10分钟　＋800日元', ext20:'延长20分钟　＋1,600日元', ext30:'延长30分钟　＋2,400日元', summaryFormat:(actual)=>`治疗时间：约${actual}分钟　※实际时间可能因接待及问诊情况而有所变化。`, rulesTitle:'预约须知', rule1:'已预约或不可预约的时间段无法选择。', rule2:'预约时间超过5分钟仍未到院时，工作人员可能会根据情况取消预约。', rule3:'您可以在预约管理页面自行修改或取消预约；如有疑问，也可通过LINE或电话咨询。', infoTitle:'您的信息', name:'姓名', required:'必填', optional:'选填', remember:'保存在这台设备上，下次自动填写', rememberNote:'已填入上次的信息，如有变化请修改。', forget:'清除已保存的信息', installTitle:'添加到主屏幕，下次一点就能打开', installBtn:'添加到主屏幕', installIos:'点屏幕下方（iPad 在右上角）的分享按钮「□↑」，选择「添加到主屏幕」。', installMenu:'请在浏览器菜单「︙」中选择「添加到主屏幕」或「安装应用」。', installPrompt:'点按钮后，熊猫图标会出现在主屏幕上。', forgotten:'已清除这台设备上保存的信息。', namePlaceholder:'请输入姓名', phone:'电话号码', phonePlaceholder:'090-1234-5678', phoneHelp:'例：090-1234-5678', email:'邮箱地址', emailPlaceholder:'请输入邮箱地址', note:'备注', notePlaceholder:'如有症状或其他要求，请填写。', submit:'确认并预约', privacy:'您填写的信息仅用于预约管理与联系。提交预约即表示您同意',privacyLink:'隐私政策（日语）。', successTitle:'预约成功', successMain:'感谢您的预约。', manageNote:'如需修改或取消预约，请使用下面的按钮。', manageButton:'修改・取消预约', home:'返回首页', footer:'如有疑问，请通过电话联系我们。', unavailable:'不可预约时间', pausedTitle:'目前正在暂停营业。', reopeningLabel:'预计开业日期', pausedHelp:'请切换到预计开业日期或之后的日期。', noReception:'当天不接受预约。', past:'过去的日期无法预约。', loadError:'无法获取预约时间，请稍后再试。', selectTime:'请选择时间。', timeUnavailableAfterExtension:'选择的延长时间与预约安排冲突，请重新选择开始时间。', booked:'该时间已被预约。', notAvailable:'该时间无法预约。', phoneError:'电话号码格式不正确。例：090-1234-5678', reserveError:'预约失败，请稍后再试。', dateFormat:(d)=>`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`, successFormat:(date,time,occupied)=>`已接受 ${date} ${time} 的预约。`, successLabel:'预约内容', successMinutes:(m)=>`${m}分钟`},
+        siteName:'上高田整骨院', menuTitle:'项目', menuHelp:'请选择您需要的施术项目', menuMinutes:(m)=>`施术约 ${m} 分钟`, menuNotice:(h)=>`需提前 ${h} 小时预约`, tooSoon:(h)=>`该项目需提前 ${h} 小时预约，请选择其他时间。`, reservationOnly:'完全预约制', dayClosed:'休息日',  stepMenuShort:'项目', stepDateShort:'日期时间', stepExtShort:'延长', stepInfoShort:'客户信息', extNone:'无', extLabel:(n,price)=>price?`延长 ${n} 分钟　＋${price.toLocaleString('ja-JP')} 日元`:`延长 ${n} 分钟`, back:'← 返回首页', title:'网上预约', subtitle:'请选择您希望的日期和开始时间。', step1:'1 日期时间', step2:'2 延长', step3:'3 客户信息', loading:'正在确认可预约时间…', extensionHelp:'如有需要，请选择延长时间', requestNote:'※部分要求可能无法满足。', dateTitle:'预约日期与时间', hoursLabel:'营业时间', receptionLabel:'预约范围', receptionValue:'今天起14天内', dateHelp:'最多可预约未来14天', timeLabel:'预约时间', duration:'', timeHelp:'预约时间超过5分钟仍未到院时，工作人员可能会根据情况取消预约。', extensionLabel:'延长治疗', ext0:'不延长', ext10:'延长10分钟　＋800日元', ext20:'延长20分钟　＋1,600日元', ext30:'延长30分钟　＋2,400日元', summaryFormat:(actual)=>`治疗时间：约${actual}分钟　※实际时间可能因接待及问诊情况而有所变化。`, rulesTitle:'预约须知', rule1:'已预约或不可预约的时间段无法选择。', rule2:'预约时间超过5分钟仍未到院时，工作人员可能会根据情况取消预约。', rule3:'您可以在预约管理页面自行修改或取消预约；如有疑问，也可通过LINE或电话咨询。', infoTitle:'您的信息', name:'姓名', required:'必填', optional:'选填', remember:'保存在这台设备上，下次自动填写', rememberNote:'已填入上次的信息，如有变化请修改。', forget:'清除已保存的信息', installTitle:'添加到主屏幕，下次一点就能打开', installBtn:'添加到主屏幕', installIos:'点屏幕下方（iPad 在右上角）的分享按钮「□↑」，选择「添加到主屏幕」。', installMenu:'请在浏览器菜单「︙」中选择「添加到主屏幕」或「安装应用」。', installPrompt:'点按钮后，熊猫图标会出现在主屏幕上。', forgotten:'已清除这台设备上保存的信息。', namePlaceholder:'请输入姓名', phone:'电话号码', phonePlaceholder:'090-1234-5678', phoneHelp:'例：090-1234-5678', email:'邮箱地址', emailPlaceholder:'请输入邮箱地址', note:'备注', notePlaceholder:'如有症状或其他要求，请填写。', submit:'确认并预约', privacy:'您填写的信息仅用于预约管理与联系。提交预约即表示您同意',privacyLink:'隐私政策（日语）。', successTitle:'预约成功', successMain:'感谢您的预约。', manageNote:'如需修改或取消预约，请使用下面的按钮。', manageButton:'修改・取消预约', home:'返回首页', footer:'如有疑问，请通过电话联系我们。', unavailable:'不可预约时间', pausedTitle:'这一天临时休息。', pausedFrom:(d)=>`${d}起恢复接受预约。`, holidayTitle:'这一天是休息日。', holidayHelp:'请选择其他日期。', jumpTo:(d)=>`查看${d}的预约`, noOpenDay:'14天内没有可预约的日期，请电话咨询。', calTitle:'选择日期', calRange:'今天起14天内', calToday:'今天', calClosed:'休', calWeek:'日一二三四五六', calPick:'从日历选择日期', calMonthShort:(d)=>`${d.getMonth()+1}月`, shortDate:(d)=>`${d.getMonth()+1}月${d.getDate()}日（周${'日一二三四五六'[d.getDay()]}）`, calMonth:(d)=>`${d.getFullYear()}年${d.getMonth()+1}月`, reopeningLabel:'预计开业日期', pausedHelp:'请切换到预计开业日期或之后的日期。', noReception:'当天不接受预约。', past:'过去的日期无法预约。', loadError:'无法获取预约时间，请稍后再试。', selectTime:'请选择时间。', timeUnavailableAfterExtension:'选择的延长时间与预约安排冲突，请重新选择开始时间。', booked:'该时间已被预约。', notAvailable:'该时间无法预约。', phoneError:'电话号码格式不正确。例：090-1234-5678', reserveError:'预约失败，请稍后再试。', dateFormat:(d)=>`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`, successFormat:(date,time,occupied)=>`已接受 ${date} ${time} 的预约。`, successLabel:'预约内容', successMinutes:(m)=>`${m}分钟`},
       en: {
-        siteName:'Kamitakada Seikotsuin', menuTitle:'Treatment', menuHelp:'Choose the treatment you would like', menuMinutes:(m)=>`About ${m} min`, menuNotice:(h)=>`Book at least ${h} hours ahead`, tooSoon:(h)=>`This treatment must be booked at least ${h} hours ahead. Please choose a later time.`, reservationOnly:'Reservation only', dayClosed:'Closed',  stepMenuShort:'Treatment', stepDateShort:'Date & time', stepExtShort:'Extension', stepInfoShort:'Your details', extNone:'None', extLabel:(n,price)=>price?`${n} min extension　+¥${price.toLocaleString('en-US')}`:`${n} min extension`, back:'← Back to home', title:'Web Reservation', subtitle:'Please select your preferred date and start time.', step1:'1 Date & time', step2:'2 Extension', step3:'3 Your details', loading:'Checking available times…', extensionHelp:'Choose an extension if needed', requestNote:'※We may not be able to accommodate every request.', dateTitle:'Date & Time', hoursLabel:'Hours', receptionLabel:'Booking window', receptionValue:'Up to 14 days ahead', dateHelp:'Reservations are available up to 14 days ahead', timeLabel:'Appointment time', duration:'', timeHelp:'If you have not arrived within 5 minutes after your appointment time, staff may cancel the reservation at their discretion.', extensionLabel:'Treatment extension', ext0:'None', ext10:'10 min extension　+¥800', ext20:'20 min extension　+¥1,600', ext30:'30 min extension　+¥2,400', summaryFormat:(actual)=>`Treatment time: approximately ${actual} minutes. Actual time may vary depending on reception and consultation.`, rulesTitle:'Reservation information', rule1:'Times that overlap with an existing booking or unavailable period cannot be selected.', rule2:'If you have not arrived within 5 minutes after your appointment time, staff may cancel the reservation at their discretion.', rule3:'You can change or cancel via the reservation management page, or contact us by LINE or phone if you need assistance.', infoTitle:'Your information', name:'Name', required:'Required', optional:'Optional', remember:'Save on this device and fill in automatically next time', rememberNote:'Your details from last time have been filled in. Edit them if anything has changed.', forget:'Clear saved details', installTitle:'Add us to your home screen to open us in one tap', installBtn:'Add to home screen', installIos:'Tap the Share button (□↑) at the bottom of the screen (top right on iPad), then choose “Add to Home Screen”.', installMenu:'Open the browser menu (︙) and choose “Add to Home screen” or “Install app”.', installPrompt:'Tap the button to put the panda icon on your home screen.', forgotten:'Saved details have been cleared from this device.', namePlaceholder:'Enter your name', phone:'Phone number', phonePlaceholder:'090-1234-5678', phoneHelp:'Example: 090-1234-5678', email:'Email address', emailPlaceholder:'Enter your email address', note:'Notes', notePlaceholder:'Tell us about any symptoms or requests.', submit:'Confirm reservation', privacy:'Your information is used only to manage your reservation and contact you. By submitting, you agree to our',privacyLink:'privacy policy (Japanese).', successTitle:'Reservation confirmed', successMain:'Thank you for your reservation.', manageNote:'To change or cancel your reservation, use the button below.', manageButton:'Change or cancel reservation', home:'Back to home', footer:'If you have any questions, please call us.', unavailable:'Unavailable times', pausedTitle:'The clinic is temporarily closed.', reopeningLabel:'Expected reopening date', pausedHelp:'Please switch to the expected reopening date or a later date.', noReception:'Reservations are not available on this date.', past:'Past dates cannot be booked.', loadError:'Unable to load available times. Please try again later.', selectTime:'Please select a time.', timeUnavailableAfterExtension:'That start time is no longer available with the selected extension. Please choose another time.', booked:'That time has already been booked.', notAvailable:'That time is not available.', phoneError:'Please enter a valid Japanese phone number. Example: 090-1234-5678', reserveError:'The reservation could not be completed.', dateFormat:(d)=>`${d.getMonth()+1}/${d.getDate()}/${d.getFullYear()}`, successFormat:(date,time,occupied)=>`Your reservation for ${date} at ${time} has been accepted.`, successLabel:'Your reservation', successMinutes:(m)=>`${m} min`}
+        siteName:'Kamitakada Seikotsuin', menuTitle:'Treatment', menuHelp:'Choose the treatment you would like', menuMinutes:(m)=>`About ${m} min`, menuNotice:(h)=>`Book at least ${h} hours ahead`, tooSoon:(h)=>`This treatment must be booked at least ${h} hours ahead. Please choose a later time.`, reservationOnly:'Reservation only', dayClosed:'Closed',  stepMenuShort:'Treatment', stepDateShort:'Date & time', stepExtShort:'Extension', stepInfoShort:'Your details', extNone:'None', extLabel:(n,price)=>price?`${n} min extension　+¥${price.toLocaleString('en-US')}`:`${n} min extension`, back:'← Back to home', title:'Web Reservation', subtitle:'Please select your preferred date and start time.', step1:'1 Date & time', step2:'2 Extension', step3:'3 Your details', loading:'Checking available times…', extensionHelp:'Choose an extension if needed', requestNote:'※We may not be able to accommodate every request.', dateTitle:'Date & Time', hoursLabel:'Hours', receptionLabel:'Booking window', receptionValue:'Up to 14 days ahead', dateHelp:'Reservations are available up to 14 days ahead', timeLabel:'Appointment time', duration:'', timeHelp:'If you have not arrived within 5 minutes after your appointment time, staff may cancel the reservation at their discretion.', extensionLabel:'Treatment extension', ext0:'None', ext10:'10 min extension　+¥800', ext20:'20 min extension　+¥1,600', ext30:'30 min extension　+¥2,400', summaryFormat:(actual)=>`Treatment time: approximately ${actual} minutes. Actual time may vary depending on reception and consultation.`, rulesTitle:'Reservation information', rule1:'Times that overlap with an existing booking or unavailable period cannot be selected.', rule2:'If you have not arrived within 5 minutes after your appointment time, staff may cancel the reservation at their discretion.', rule3:'You can change or cancel via the reservation management page, or contact us by LINE or phone if you need assistance.', infoTitle:'Your information', name:'Name', required:'Required', optional:'Optional', remember:'Save on this device and fill in automatically next time', rememberNote:'Your details from last time have been filled in. Edit them if anything has changed.', forget:'Clear saved details', installTitle:'Add us to your home screen to open us in one tap', installBtn:'Add to home screen', installIos:'Tap the Share button (□↑) at the bottom of the screen (top right on iPad), then choose “Add to Home Screen”.', installMenu:'Open the browser menu (︙) and choose “Add to Home screen” or “Install app”.', installPrompt:'Tap the button to put the panda icon on your home screen.', forgotten:'Saved details have been cleared from this device.', namePlaceholder:'Enter your name', phone:'Phone number', phonePlaceholder:'090-1234-5678', phoneHelp:'Example: 090-1234-5678', email:'Email address', emailPlaceholder:'Enter your email address', note:'Notes', notePlaceholder:'Tell us about any symptoms or requests.', submit:'Confirm reservation', privacy:'Your information is used only to manage your reservation and contact you. By submitting, you agree to our',privacyLink:'privacy policy (Japanese).', successTitle:'Reservation confirmed', successMain:'Thank you for your reservation.', manageNote:'To change or cancel your reservation, use the button below.', manageButton:'Change or cancel reservation', home:'Back to home', footer:'If you have any questions, please call us.', unavailable:'Unavailable times', pausedTitle:'The clinic is closed on this day.', pausedFrom:(d)=>`Bookings reopen on ${d}.`, holidayTitle:'The clinic is closed on this day.', holidayHelp:'Please choose another day.', jumpTo:(d)=>`See ${d}`, noOpenDay:'No bookable days in the next 14 days. Please call us.', calTitle:'Choose a date', calRange:'Today to 14 days ahead', calToday:'Today', calClosed:'Closed', calWeek:'SMTWTFS', calPick:'Choose the date from a calendar', calMonthShort:(d)=>['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()], shortDate:(d)=>`${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]} ${d.getMonth()+1}/${d.getDate()}`, calMonth:(d)=>d.toLocaleString('en-US',{month:'long',year:'numeric'}), reopeningLabel:'Expected reopening date', pausedHelp:'Please switch to the expected reopening date or a later date.', noReception:'Reservations are not available on this date.', past:'Past dates cannot be booked.', loadError:'Unable to load available times. Please try again later.', selectTime:'Please select a time.', timeUnavailableAfterExtension:'That start time is no longer available with the selected extension. Please choose another time.', booked:'That time has already been booked.', notAvailable:'That time is not available.', phoneError:'Please enter a valid Japanese phone number. Example: 090-1234-5678', reserveError:'The reservation could not be completed.', dateFormat:(d)=>`${d.getMonth()+1}/${d.getDate()}/${d.getFullYear()}`, successFormat:(date,time,occupied)=>`Your reservation for ${date} at ${time} has been accepted.`, successLabel:'Your reservation', successMinutes:(m)=>`${m} min`}
     };
 
     let currentLang = localStorage.getItem('language');
@@ -463,6 +508,7 @@
       });
       renderDateLabel();
       renderCurrentUnavailable();
+      if(typeof renderClosedNotice==='function'){ renderClosedNotice(); if(!picker.hidden) renderPicker(); }
       updateDurationSummary();
       updateTimeSelectionNotice();
       if(typeof renderSuccess==='function')renderSuccess();
@@ -579,7 +625,7 @@
     function refreshReserveTheme(){
       applyReserveTheme();
     }
-    function renderDateLabel(){document.getElementById('dateLabel').textContent=t('dateFormat')(date);}
+    function renderDateLabel(){const b=document.getElementById('dateLabel');b.textContent=t('dateFormat')(date);b.title=t('calPick');b.setAttribute('aria-label',`${t('dateFormat')(date)} — ${t('calPick')}`);}
     let currentDayHours=null;
     let unavailableOwnedBySlots=false; // true only while the box shows the slot list (not a closed/error message)
     function passedSpanToday(){
@@ -675,27 +721,83 @@
       }
     }
 
+    // Closed day: 'paused' (臨時休業 period) or 'holiday' (休診日 / closed weekday).
+    let closedState=null;
     function setReservationClosedView(kind, reopeningDate){
-      const timeBox=document.getElementById('reserveTimeBox');
-      const extensionBox=document.getElementById('reserveExtensionBox');
-      const extensionSection=document.getElementById('reserveExtensionSection');
-      const infoSection=document.getElementById('reserveInfoSection');
-      const pauseNotice=document.getElementById('pauseNotice');
-      const pauseNoticeText=document.getElementById('pauseNoticeText');
-      const form=document.getElementById('form');
-      const closed=kind==='paused';
-      timeBox.style.display=closed?'none':'block';
-      extensionBox.style.display=closed||!hasExtensionChoice?'none':'block';
-      extensionSection.style.display=closed||!hasExtensionChoice?'none':'block';
-      infoSection.style.display=closed?'none':'block';
-      pauseNotice.style.display=kind==='paused'?'block':'none';
-      if(kind==='paused' && reopeningDate){
-        const d=String(reopeningDate).split('-').map(Number);
-        const label=currentLang==='ja'?`${d[0]}年${d[1]}月${d[2]}日`:currentLang==='en'?`${d[1]}/${d[2]}/${d[0]}`:`${d[0]}年${d[1]}月${d[2]}日`;
-        pauseNoticeText.textContent=`${t('pausedHelp')} (${t('reopeningLabel')}: ${label})`;
-      }
-      if(closed)form.reset();
+      const closed=kind==='paused'||kind==='holiday';
+      closedState=closed?{kind,reopeningDate:reopeningDate||null}:null;
+      document.getElementById('reserveTimeBox').style.display=closed?'none':'block';
+      document.getElementById('reserveExtensionBox').style.display=closed||!hasExtensionChoice?'none':'block';
+      document.getElementById('reserveExtensionSection').style.display=closed||!hasExtensionChoice?'none':'block';
+      document.getElementById('reserveInfoSection').style.display=closed?'none':'block';
+      document.getElementById('pauseNotice').style.display=closed?'block':'none';
+      renderClosedNotice();
+      if(closed)document.getElementById('form').reset();
     }
+    function renderClosedNotice(){
+      if(!closedState)return;
+      const title=document.getElementById('closedTitle'), text=document.getElementById('closedText'), jump=document.getElementById('closedJump');
+      let target=null;
+      if(closedState.kind==='paused'){
+        title.textContent=t('pausedTitle');
+        const r=closedState.reopeningDate?new Date(`${closedState.reopeningDate}T12:00:00`):null;
+        text.textContent=r?t('pausedFrom')(t('shortDate')(r)):t('holidayHelp');
+        if(r&&iso(r)<=iso(maxDate()))target=r;
+      }else{
+        title.textContent=t('holidayTitle');
+        target=nextOpenDay(date);
+        text.textContent=target||!calendarDays?t('holidayHelp'):t('noOpenDay');
+      }
+      jump.hidden=!target;
+      if(target){ jump.textContent=t('jumpTo')(t('shortDate')(target)); jump.onclick=()=>{date=target;load();}; }
+    }
+
+    // ---- Date picker: today … +14 days; closed days are shown but cannot be chosen
+    let calendarDays=null; // {'YYYY-MM-DD': {closed, reason}}
+    async function loadCalendar(){
+      try{
+        const r=await fetch('/api/calendar?days=15',{cache:'no-store'});
+        const j=await r.json();
+        if(r.ok&&Array.isArray(j.dates)) calendarDays=Object.fromEntries(j.dates.map(d=>[d.date,d]));
+      }catch{}
+      return calendarDays;
+    }
+    function isClosedDay(d){ const c=calendarDays&&calendarDays[iso(d)]; return !!(c&&c.closed); }
+    function nextOpenDay(from){
+      if(!calendarDays)return null;
+      for(let d=addDays(from,1); iso(d)<=iso(maxDate()); d=addDays(d,1)) if(!isClosedDay(d)) return d;
+      return null;
+    }
+    const picker=document.getElementById('datePicker'), dateBtn=document.getElementById('dateLabel');
+    function renderPicker(){
+      const today=new Date(`${tokyoDate()}T12:00:00`), last=maxDate();
+      const start=addDays(today,-today.getDay());              // Sunday of this week
+      const end=addDays(last,6-last.getDay());                  // Saturday of the last week
+      const wk=t('calWeek');
+      let html=`<div class="reserve-cal-head"><span>${t('calTitle')}</span><small>${t('calRange')}</small></div><div class="reserve-cal-grid" role="grid">`;
+      for(let i=0;i<7;i++) html+=`<div class="reserve-cal-wd${i===0?' sun':i===6?' sat':''}" aria-hidden="true">${wk[i]}</div>`;
+      for(let d=new Date(start); iso(d)<=iso(end); d=addDays(d,1)){
+        const key=iso(d), inRange=key>=iso(today)&&key<=iso(last), closed=inRange&&isClosedDay(d);
+        const firstOfMonth=d.getDate()===1||key===iso(start);
+        const label=closed?t('calClosed'):key===iso(today)?t('calToday'):(firstOfMonth?t('calMonthShort')(d):'');
+        const cls=['reserve-cal-day', key===iso(today)?'is-today':'', closed?'is-closed':'', key===iso(date)?'is-selected':''].filter(Boolean).join(' ');
+        html+=`<button type="button" class="${cls}" data-date="${key}" ${inRange&&!closed?'':'disabled'} aria-label="${t('shortDate')(d)}${closed?' '+t('calClosed'):''}"${key===iso(date)?' aria-current="date"':''}>${d.getDate()}<small>${label||'&nbsp;'}</small></button>`;
+      }
+      picker.innerHTML=html+'</div>';
+    }
+    function openPicker(){
+      renderPicker(); picker.hidden=false; dateBtn.setAttribute('aria-expanded','true');
+      (picker.querySelector('.is-selected:not(:disabled)')||picker.querySelector('.reserve-cal-day:not(:disabled)'))?.focus();
+      loadCalendar().then(()=>{ if(!picker.hidden) renderPicker(); });
+    }
+    function closePicker(focusBack){ if(picker.hidden)return; picker.hidden=true; dateBtn.setAttribute('aria-expanded','false'); if(focusBack)dateBtn.focus(); }
+    dateBtn.addEventListener('click',()=>picker.hidden?openPicker():closePicker());
+    picker.addEventListener('click',e=>{
+      const b=e.target.closest('.reserve-cal-day'); if(!b||b.disabled)return;
+      date=new Date(`${b.dataset.date}T12:00:00`); closePicker(true); load();
+    });
+    document.addEventListener('click',e=>{ if(!picker.hidden&&!e.target.closest('.reserve-date-pick')) closePicker(); });
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape') closePicker(true); });
 
     function renderSlots(list, unavailable, businessHours, temporarilyClosed, reopeningDate, previousTime=''){
       const input=document.getElementById('reserveTime');
@@ -785,6 +887,14 @@
           input.disabled=true;input.value='';
           const info=document.getElementById('unavailableInfo');
           info.style.display='block';info.innerHTML=`<strong>${t('past')}</strong>`;
+          return;
+        }
+        const weekdayClosed=j.businessHours&&Object.prototype.hasOwnProperty.call(j.businessHours,String(date.getDay()))&&!Array.isArray(j.businessHours[String(date.getDay())]);
+        if(j.holiday||weekdayClosed){
+          document.getElementById('dayHours').textContent=t('dayClosed');
+          if(!calendarDays) await loadCalendar();
+          if(requestId!==availabilityRequestId)return;
+          setReservationClosedView('holiday');
           return;
         }
         renderSlots(j.slots||[],j.unavailable||[],j.businessHours,j.temporarilyClosed,j.reopeningAt);
@@ -881,6 +991,7 @@
     document.getElementById('reserveTime').addEventListener('change',updateDurationSummary);
     setupMobileTimeInput();
     applyReserveLanguage(currentLang);
+    loadCalendar();
     (async function start(){
       try{
         const r=await fetch('/api/status',{cache:'no-store'});

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170">
+  <!-- the same onigiri panda, asleep on a closed day (休診日) -->
+  <style>
+    .zz{fill:#7fa866;font:800 22px/1 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;animation:zz 3.2s ease-in-out infinite;opacity:0}
+    .z2{font-size:16px;animation-delay:1.1s}.z3{font-size:12px;animation-delay:2.2s}
+    @keyframes zz{0%{opacity:0;transform:translate(0,6px)}25%{opacity:1}75%{opacity:.9}100%{opacity:0;transform:translate(10px,-14px)}}
+    .bubble{animation:bubble 3.2s ease-in-out infinite;transform-origin:93px 79px;transform-box:view-box}
+    @keyframes bubble{0%,100%{transform:scale(.55)}50%{transform:scale(1)}}
+    .breathe{animation:breathe 3.2s ease-in-out infinite;transform-origin:80px 160px;transform-box:view-box}
+    @keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.012,.988)}}
+    @media (prefers-reduced-motion:reduce){.zz,.bubble,.breathe{animation:none}.zz{opacity:1}}
+  </style>
+  <g class="breathe" transform="rotate(-6 80 120)">
+    <ellipse cx="46" cy="30" rx="15" ry="14" fill="#1c1c1c"/>
+    <ellipse cx="114" cy="30" rx="15" ry="14" fill="#1c1c1c"/>
+    <path d="M80 20C114 20 128 44 134 74C141 104 156 128 150 144C144 158 118 160 80 160C42 160 16 158 10 144C4 128 19 104 26 74C32 44 46 20 80 20Z" fill="#fff" stroke="#1c1c1c" stroke-width="3.5" stroke-linejoin="round"/>
+    <clipPath id="pandaBodySleep"><path d="M80 20C114 20 128 44 134 74C141 104 156 128 150 144C144 158 118 160 80 160C42 160 16 158 10 144C4 128 19 104 26 74C32 44 46 20 80 20Z"/></clipPath>
+    <path clip-path="url(#pandaBodySleep)" d="M8 76Q80 124 152 76L156 102Q80 128 4 102Z" fill="#1c1c1c"/>
+    <path d="M14 140C14 128 30 122 50 124C66 126 72 136 70 146C68 156 52 160 34 158C20 157 14 150 14 140Z" fill="#1c1c1c"/>
+    <path d="M146 140C146 128 130 122 110 124C94 126 88 136 90 146C92 156 108 160 126 158C140 157 146 150 146 140Z" fill="#1c1c1c"/>
+    <!-- front paws tucked together under the chin -->
+    <path d="M40 98C50 90 68 92 76 100C82 107 78 116 68 118C56 121 42 117 36 110C32 105 34 101 40 98Z" fill="#1c1c1c" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke"/>
+    <path d="M120 98C110 90 92 92 84 100C78 107 82 116 92 118C104 121 118 117 124 110C128 105 126 101 120 98Z" fill="#1c1c1c" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke"/>
+    <!-- face after the logo, eyes closed -->
+    <ellipse cx="63" cy="58" rx="10.5" ry="8" transform="rotate(-28 63 58)" fill="#1c1c1c"/>
+    <ellipse cx="97" cy="58" rx="10.5" ry="8" transform="rotate(28 97 58)" fill="#1c1c1c"/>
+    <path d="M58.5 57.5q4.5 3.6 9 -.6M92.5 56.9q4.5 4.2 9 .6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+    <ellipse cx="80" cy="70" rx="4.8" ry="3.6" fill="#1c1c1c"/>
+    <path d="M80 73.4V77M75.5 79.5q4.5 2.6 9 0" fill="none" stroke="#1c1c1c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- nose bubble -->
+    <circle class="bubble" cx="93" cy="79" r="7" fill="#e9f3fa" fill-opacity=".75" stroke="#8fb0d0" stroke-width="1.6"/>
+  </g>
+  <text class="zz" x="150" y="46">Z</text>
+  <text class="zz z2" x="170" y="28">z</text>
+  <text class="zz z3" x="184" y="14">z</text>
+</svg>
