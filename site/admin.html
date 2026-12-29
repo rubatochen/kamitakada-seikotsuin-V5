@@ -128,6 +128,23 @@
     .a-now{position:absolute;left:0;right:0;z-index:0;height:0;border-top:2px solid #c0392b;pointer-events:none}
     .a-now::before{content:attr(data-time);position:absolute;right:100%;margin-right:3px;top:-10px;padding:1px 6px;border-radius:999px;background:#c0392b;color:#fff;font-size:11px;font-weight:700}
     .a-empty{padding:36px;text-align:center;color:var(--nezumi)}
+    .a-dayoff{display:flex;align-items:center;gap:16px;margin-bottom:12px;padding:18px 22px;border:1px dashed var(--rule);border-radius:12px;background:rgba(244,244,241,.75)}
+    .a-dayoff[hidden]{display:none}
+    .a-dayoff img{flex:0 0 auto;width:64px;height:64px}
+    .a-dayoff div{display:grid;gap:3px}
+    .a-dayoff strong{font-size:17px;letter-spacing:.04em}
+    .a-dayoff span{font-size:13px;color:var(--nezumi)}
+    .a-dayoff em{font-style:normal;font-size:13px;font-weight:700;color:#a4552a}
+    body.night-mode .a-dayoff{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.14)}
+    body.night-mode .a-dayoff em{color:#e7a77c}
+    .a-closed.off{background:repeating-linear-gradient(135deg,rgba(0,0,0,.06) 0 6px,transparent 6px 12px)}
+    body.night-mode .a-closed.off{background:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 6px,transparent 6px 12px)}
+    .a-day.paused{background:repeating-linear-gradient(135deg,rgba(0,0,0,.045) 0 5px,transparent 5px 10px)!important}
+    body.night-mode .a-day.paused{background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 5px,transparent 5px 10px)!important}
+    .a-day .n.off{background:transparent;color:var(--nezumi);font-weight:700}
+    .a-day .n.warn{background:#f6e3d6;color:#a4552a}
+    body.night-mode .a-day .n.warn{background:#3a2519;color:#e7a77c}
+    @media (max-width:640px){.a-dayoff{padding:14px 16px;gap:12px}.a-dayoff img{width:48px;height:48px}}
     .a-cancelled{margin-top:14px}
     .a-cancelled summary{cursor:pointer;font-size:14px;color:var(--nezumi);font-weight:700}
     .a-cancelled ul{list-style:none;margin:10px 0 0;padding:0}
@@ -469,6 +486,7 @@
         <div class="a-stat next"><small id="statNextLabel" data-i18n="nextBooking">次の予約</small><strong id="statNext">—</strong></div>
       </div>
 
+      <div id="dayOff" class="a-dayoff" role="status" hidden></div>
       <div id="timeline" class="a-timeline"></div>
       <p class="a-hint" data-i18n="timelineHint">予約表の空いているところを押すと、その時間で予約を入れられます。</p>
       <details id="cancelled" class="a-cancelled" hidden><summary></summary><ul></ul></details>
@@ -629,7 +647,7 @@
       stopNow:'飛び込み・今から止める', stopHelp:'今からの時間、Web予約を受け付けません（飛び込みのお客様の対応などに）。', allLanes:'すべての枠',
       newBooking:'＋ 予約を入れる', reservationCount:'予約人数', peopleUnit:'名', reservationTotalTime:'施術時間の合計', nextBooking:'次の予約', firstBooking:'最初の予約', noMore:'本日の予約はすべて終了しました', none:'なし',
       timelineHint:'予約表の空いているところを押すと、その時間・その枠で予約を入れられます。',
-      closedDay:'この日は休診日です。', holidayDay:'この日は休業日に設定されています。', laneClosed:'休み', cancelledList:n=>`キャンセル済み（${n}件）`, deleteRecord:'記録を削除',
+      closedDay:'この日は休診日です。', holidayDay:'この日は休業日に設定されています。', offPause:'臨時休業', offHoliday:'休業日', offWeekly:'定休日', offPauseRange:(a,b)=>`${a}から、${b}に再開`, offStopped:'この日のWeb予約は受け付けていません。', offWeeklyNote:'営業時間の設定で、この曜日はお休みです。', offKept:n=>`休業を設定する前に入った予約が${n}件あります。お客様へのご連絡をお忘れなく。`, offShort:'休', laneClosed:'休み', cancelledList:n=>`キャンセル済み（${n}件）`, deleteRecord:'記録を削除',
       stop:'受付停止', stopAll:'全枠', searchPlaceholder:'お名前または電話番号で検索', upcomingTitle:'今後14日間の予約', searchCount:n=>`${n}件見つかりました`, searchNone:'該当する予約はありません。', searchHint:'電話番号は数字の一部だけでも検索できます。',
       capTitle:'同時に受けられる人数（枠）', capHelp:'通常のご予約は指名なしで、空いている枠に入ります。枠は最大3つ。時間帯ごとに数を変えられます。', capStandardNote:'ここは「標準」です。新しく予約受付が始まる日（15日目）は、この枠数で始まります。受付中の日は、予約表でその日だけ変えられます。', capApplyOpen:'受付中の日（今日〜14日後）にも反映する', capSaveStandard:'標準の枠数を保存', capBase:'基本の枠数', capRangeLabel:'この時間は', capAddRange:'＋ 時間帯で枠数を変える', capRemove:'削除', capDay:'枠数', capChange:'変更', capDayHelp:'この日だけの枠数です。すでに入っている予約はそのまま残ります。', capReset:'標準に戻す', capOnlyThisDay:'この日だけ', capRangeText:(a,b,n)=>`${a}–${b} は ${n}`, capModalTitle:d=>`${d} の枠数`, capSaved:'枠数を保存しました。', capStandardSaved:'標準の枠数を保存しました。', capBadRange:'時間帯の開始と終了を正しく入れてください。', capConflicts:(n,list)=>`閉じた枠に予約が${n}件残っています（${list}）。必要ならお客様に連絡してください。`, capClosedHere:'枠なし',
       staffTitle:'鍼灸（担当の先生）', staffHelp:'鍼灸は担当の先生だけが受けるので、上の枠とは別です。「提供する」をオンにして保存すると、予約ページに鍼灸が出ます。', menuOff:'停止中', notOfferedShort:'提供していません', offer:'提供する', notOffered:'（いま提供していません）', poolLanes:'枠1〜3（指名なし）',
@@ -657,7 +675,7 @@
       stopNow:'临时来客・从现在占用', stopHelp:'从现在开始的一段时间内不接受网上预约（例如接待临时上门的顾客时）。', allLanes:'所有枠',
       newBooking:'＋ 添加预约', reservationCount:'预约人数', peopleUnit:'人', reservationTotalTime:'施术时间合计', nextBooking:'下一位预约', firstBooking:'第一位预约', noMore:'今天的预约已全部结束', none:'无',
       timelineHint:'点击预约表的空白处，即可在该时间、该枠添加预约。',
-      closedDay:'这一天是休息日。', holidayDay:'这一天被设为休业日。', laneClosed:'休息', cancelledList:n=>`已取消（${n}条）`, deleteRecord:'删除记录',
+      closedDay:'这一天是休息日。', holidayDay:'这一天被设为休业日。', offPause:'临时歇业', offHoliday:'休业日', offWeekly:'固定休息日', offPauseRange:(a,b)=>`${a}起歇业，${b}恢复营业`, offStopped:'这一天不接受网上预约。', offWeeklyNote:'按营业时间的设置，这个星期几休息。', offKept:n=>`有${n}个预约是在设定歇业之前约的，别忘了联系客人。`, offShort:'休', laneClosed:'休息', cancelledList:n=>`已取消（${n}条）`, deleteRecord:'删除记录',
       stop:'停止接受预约', stopAll:'全部', searchPlaceholder:'按姓名或电话号码搜索', upcomingTitle:'今后14天的预约', searchCount:n=>`找到 ${n} 条`, searchNone:'没有符合条件的预约。', searchHint:'电话号码只输入一部分数字也可以搜索。',
       capTitle:'同一时间可接待的人数（枠）', capHelp:'常规预约不指名，自动放进空着的枠。最多3个枠，可以按时间段设定不同的数量。', capStandardNote:'这里是「标准」设定。新开放预约的日子（第15天）会以这个枠数开始。已经开放预约的日子，请在预约表里单独修改。', capApplyOpen:'同时应用到已开放预约的日子（今天〜14天后）', capSaveStandard:'保存标准枠数', capBase:'基本枠数', capRangeLabel:'这个时间段', capAddRange:'＋ 按时间段改变枠数', capRemove:'删除', capDay:'枠数', capChange:'修改', capDayHelp:'只修改这一天的枠数。已有的预约会保留。', capReset:'恢复标准', capOnlyThisDay:'仅这一天', capRangeText:(a,b,n)=>`${a}–${b} 为 ${n}`, capModalTitle:d=>`${d} 的枠数`, capSaved:'枠数已保存。', capStandardSaved:'标准枠数已保存。', capBadRange:'请正确填写时间段的开始和结束。', capConflicts:(n,list)=>`关闭的枠里还有 ${n} 条预约（${list}）。如有需要请联系顾客。`, capClosedHere:'无枠',
       staffTitle:'针灸（负责老师）', staffHelp:'针灸只由负责的老师接待，和上面的枠分开。打开「提供」并保存后，预约页面会显示针灸。', menuOff:'已停用', notOfferedShort:'未提供', offer:'提供', notOffered:'（目前未提供）', poolLanes:'枠1〜3（不指名）',
@@ -788,12 +806,22 @@
     renderWeek(); renderSummary(); renderTimeline(); renderCancelled();
     document.querySelector('[data-act="stop"]') && document.querySelectorAll('[data-act="stop"]').forEach(b=>b.disabled=!isToday);
   }
+  // Why a day takes no bookings: 臨時休業 period, 休業日, or a weekday with no hours.
+  function pauseFor(d){ return getPausePeriods().find(p=>p.startDate<=d && d<p.reopeningDate)||null; }
+  function dayOff(d){
+    const p=pauseFor(d); if(p) return {kind:'pause',period:p};
+    if((D.closedDates||[]).includes(d) || (d===D.date && D.holiday)) return {kind:'holiday'};
+    if(!D.businessHours[String(weekdayOf(d))]) return {kind:'weekly'};
+    return null;
+  }
   function renderWeek(){
     const box=$('week'); const sel=$('date').value; const out=[];
     for(let i=0;i<14;i++){
       const d=addDays(D.today,i); const [,,day]=d.split('-').map(Number); const n=D.upcoming[d]||0;
-      const closed=!D.businessHours[String(weekdayOf(d))];
-      out.push(`<button type="button" class="a-day${closed?' closed':''}${i===0?' today':''}" data-act="goto" data-date="${d}" ${d===sel?'aria-current="date"':''}><small>${i===0?esc(t('today')):esc(I18N[adminLanguage].weekdays[weekdayOf(d)])}</small><strong>${day}</strong><span class="n${n?'':' zero'}">${n||'·'}</span></button>`);
+      const off=dayOff(d);
+      const badge=off ? (n?`<span class="n warn">${n}</span>`:`<span class="n off">${esc(t('offShort'))}</span>`) : `<span class="n${n?'':' zero'}">${n||'·'}</span>`;
+      const title=off?` title="${esc(t(off.kind==='pause'?'offPause':off.kind==='holiday'?'offHoliday':'offWeekly'))}"`:'';
+      out.push(`<button type="button" class="a-day${off?' closed':''}${off&&off.kind!=='weekly'?' paused':''}${i===0?' today':''}" data-act="goto" data-date="${d}" ${d===sel?'aria-current="date"':''}${title}><small>${i===0?esc(t('today')):esc(I18N[adminLanguage].weekdays[weekdayOf(d)])}</small><strong>${day}</strong>${badge}</button>`);
     }
     box.innerHTML=out.join('');
     box.querySelector('[aria-current="date"]')?.scrollIntoView({block:'nearest',inline:'nearest'});
@@ -801,9 +829,10 @@
   function planText(plan){ return plan.ranges.map(r=>t('capRangeText',r.start,r.end,r.count)).join('、'); }
   function renderCapStat(){
     const c=D.capacity; if(!c) return;
+    if(dayOff($('date').value)){ $('statCap').textContent='—'; $('statCapNote').innerHTML=''; $('capEditBtn').hidden=true; return; }
     $('statCap').textContent=c.plan.base;
     $('statCapNote').innerHTML=esc(planText(c.plan))+(c.custom?` <span class="a-tag">${esc(t('capOnlyThisDay'))}</span>`:'');
-    $('capEditBtn').hidden=$('date').value<D.today || D.holiday;
+    $('capEditBtn').hidden=$('date').value<D.today || !!dayOff($('date').value);
   }
   function renderSummary(){
     const date=$('date').value; const list=(D.appointments||[]).filter(a=>a.status==='confirmed');
@@ -828,12 +857,29 @@
     }
     return spans;
   }
+  function renderDayOff(off,kept){
+    const el=$('dayOff');
+    if(!off){ el.hidden=true; el.innerHTML=''; return; }
+    const md=d=>{ const [,m,day]=d.split('-').map(Number); return `${m}月${day}日`; };
+    let title, line;
+    if(off.kind==='pause'){ title=t('offPause'); line=`${t('offPauseRange',md(off.period.startDate),md(off.period.reopeningDate))}・${t('offStopped')}`; }
+    else if(off.kind==='holiday'){ title=t('offHoliday'); line=t('offStopped'); }
+    else { title=t('offWeekly'); line=t('offWeeklyNote'); }
+    el.innerHTML=`<img src="images/panda-sleep.svg" alt="" width="64" height="64"><div><strong>${esc(title)}</strong><span>${esc(line)}</span>${kept?`<em>${esc(t('offKept',kept))}</em>`:''}</div>`;
+    el.classList.toggle('has-kept',!!kept);
+    el.hidden=false;
+  }
   function pxPerMin(){ return window.innerWidth<640?1.4:1.6; }
   function renderTimeline(){
     const box=$('timeline'); const date=$('date').value;
     const lanes=shownLanes();
-    if(D.holiday || !lanes.length){ box.style.gridTemplateColumns='1fr'; box.innerHTML=`<div class="a-empty">${esc(D.holiday?t('holidayDay'):t('closedDay'))}</div>`; return; }
     const appts=(D.appointments||[]).filter(a=>a.status==='confirmed');
+    const off=dayOff(date);
+    renderDayOff(off,appts.length);
+    // A day off shows the notice only; bookings made before it was closed still get the table.
+    const hideTable=(off && !appts.length) || !lanes.length;
+    box.hidden=hideTable; document.querySelector('#tab-day .a-hint').hidden=hideTable;
+    if(hideTable){ box.innerHTML=''; return; }
     const breaks=(D.breaks||[]).filter(b=>b.date===date);
     let start=Infinity,end=-Infinity;
     for(const l of lanes){ const h=D.laneHours[l.id]; if(h){ start=Math.min(start,toMin(h[0])); end=Math.max(end,toMin(h[1])); } }
@@ -853,7 +899,7 @@
     for(const l of lanes){
       const h=D.laneHours[l.id];
       let col=`<div class="a-lane" data-lane="${esc(l.id)}" data-start="${start}" style="height:${H}px;--hour:${60*ppm}px;--offset:0px">`;
-      if(!h) col+=`<div class="a-closed" style="top:0;height:${H}px"></div>`;
+      if(!h || off) col+=`<div class="a-closed${off?' off':''}" style="top:0;height:${H}px"></div>`;
       else{
         if(toMin(h[0])>start) col+=`<div class="a-closed" style="top:0;height:${(toMin(h[0])-start)*ppm}px"></div>`;
         if(toMin(h[1])<end) col+=`<div class="a-closed" style="top:${(toMin(h[1])-start)*ppm}px;height:${(end-toMin(h[1]))*ppm}px"></div>`;

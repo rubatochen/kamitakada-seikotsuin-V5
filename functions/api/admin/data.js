@@ -18,12 +18,14 @@ export async function onRequest(context) {
   const date = url.searchParams.get('date') || today;
   if (!isValidDate(date)) return withCors(json({error:'Invalid date'},400),context.request);
   const last = addDays(today, 13);
-  const [appointments, breaks, counts, holiday, s] = await Promise.all([
+  const [appointments, breaks, counts, holiday, s, closedRows] = await Promise.all([
     context.env.DB.prepare("SELECT id,date,time,name,phone,email,note,status,created_at,duration_minutes,menu_id,lane_id FROM appointments WHERE date = ? ORDER BY time").bind(date).all(),
     context.env.DB.prepare("SELECT id,date,start_time as startTime,end_time as endTime,lane_id as laneId,created_at FROM breaks WHERE date IN (?,?) ORDER BY date,start_time").bind(date,today).all(),
     context.env.DB.prepare("SELECT date, COUNT(*) AS n FROM appointments WHERE status = 'confirmed' AND date >= ? AND date <= ? GROUP BY date").bind(today,last).all(),
     context.env.DB.prepare('SELECT date FROM holidays WHERE date = ?').bind(date).first(),
-    settings(context.env)
+    settings(context.env),
+    // 休業日 in the 14-day strip, so closed days look closed there too.
+    context.env.DB.prepare('SELECT date FROM holidays WHERE date >= ? AND date <= ? ORDER BY date').bind(today,last).all()
   ]);
   // Open hours of each lane on the selected date, for drawing the timeline.
   const weekday = new Date(`${date}T12:00:00Z`).getUTCDay();
@@ -42,6 +44,7 @@ export async function onRequest(context) {
     today,
     date,
     holiday: Boolean(holiday),
+    closedDates: (closedRows.results || []).map(r => r.date),
     appointments: appointments.results || [],
     breaks: breaks.results || [],
     upcoming,
