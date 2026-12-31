@@ -309,7 +309,7 @@
     .reserve-hero .reserve-eyebrow::before{background:var(--kincha-light,#9cc47f)}
     body.reserve-page .reserve-hero h1{color:#fff;font-family:var(--serif);font-size:clamp(28px,4.6vw,40px);letter-spacing:.06em}
     body.reserve-page .reserve-hero p{color:rgba(255,255,255,.78);margin-top:8px}
-    .reserve-hero-panda{flex:0 0 auto;width:132px;height:auto;margin:0 6px -31px 0;filter:drop-shadow(0 -2px 0 rgba(255,255,255,.08))}
+    .reserve-hero-panda{flex:0 0 auto;width:132px;height:auto;margin:0 6px -31px 0;filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 -1.5px 0 #fff)}
     body.reserve-page.night-mode .reserve-hero{background:#0b0b0b;border:1px solid #2a2b27}
     /* two columns on wide screens */
     .reserve-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
@@ -325,7 +325,7 @@
     .reserve-sum-list dd.empty{color:var(--muted);font-weight:500}
     .reserve-sum-go{margin-top:16px;min-height:48px;font-size:15px}
     .reserve-clinic{display:grid;justify-items:center;gap:2px;padding:16px 14px 14px;border:1px dashed var(--rule,#d6d8dc);border-radius:10px;text-align:center;font-size:13px;color:var(--muted)}
-    .reserve-clinic img{width:70px;height:auto;margin-bottom:4px}
+    .reserve-clinic img{width:92px;height:auto;margin-bottom:4px}
     .reserve-clinic strong{font-family:var(--serif);font-size:15px;color:var(--ink);letter-spacing:.06em}
     .reserve-clinic a{color:var(--green-dark);font-weight:800}
     body.reserve-page.night-mode .reserve-sum{background:#1d1d1c;border-color:#2f302c;box-shadow:0 18px 45px rgba(0,0,0,.28)}
@@ -390,7 +390,7 @@
     /* (3) saved customer card */
     .reserve-saved{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 14px;margin:0 0 16px;padding:14px 16px;border:1px solid var(--kincha,#4f7f3a);border-radius:10px;background:#f2f6ee}
     .reserve-saved[hidden],#contactFields[hidden]{display:none}
-    .reserve-saved img{width:52px;height:auto;align-self:end}
+    .reserve-saved img{width:46px;height:auto;align-self:center}
     .reserve-saved-body{display:grid;gap:1px;min-width:0}
     .reserve-saved-body small{font-size:11px;font-weight:700;color:var(--kincha,#4f7f3a)}
     .reserve-saved-body strong{font-size:17px;color:var(--ink)}
@@ -404,9 +404,10 @@
 
     /* (4) confirm dialog */
     .reserve-confirm{width:min(440px,calc(100vw - 32px));padding:0;border:0;border-radius:14px;background:var(--paper);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.3);overflow:visible}
+    body.reserve-page > dialog.reserve-confirm{position:fixed}
     .reserve-confirm::backdrop{background:rgba(20,20,20,.55);backdrop-filter:blur(2px)}
     .reserve-confirm form{position:relative;padding:26px 24px 22px}
-    .reserve-confirm-panda{position:absolute;top:-44px;left:50%;width:96px;height:auto;transform:translateX(-50%)}
+    .reserve-confirm-panda{position:absolute;top:-62px;left:50%;width:84px;height:auto;transform:translateX(-50%)}
     .reserve-confirm h2{margin:6px 0 16px;text-align:center;font-family:var(--serif);font-size:19px}
     .reserve-confirm-list{padding:14px 16px;border-radius:10px;background:#f4f4f1}
     .reserve-confirm-note{margin:12px 0 0;font-size:12px;line-height:1.6;color:var(--muted)}
@@ -556,7 +557,7 @@
             <h2 class="reserve-section-title"><span class="num">3</span><span data-i18n="reserve.infoTitle">お客様情報</span></h2>
             <form id="form">
               <div id="savedCard" class="reserve-saved" hidden>
-                <img src="images/panda-peek.svg" width="52" height="30" alt="">
+                <img src="images/panda-wave.svg" width="46" height="42" alt="">
                 <div class="reserve-saved-body">
                   <small data-i18n="reserve.savedLabel">前回のお客様情報で予約します</small>
                   <strong id="savedName"></strong>
@@ -597,7 +598,7 @@
         </div>
 
         <div id="success" class="reserve-success seq">
-          <div class="reserve-success-icon"><img src="images/panda-wave.svg" width="132" height="130" alt=""></div>
+          <div class="reserve-success-icon"><img src="images/panda-wave.svg" width="132" height="122" alt=""></div>
           <h2 data-i18n="reserve.successTitle">予約を受け付けました</h2>
           <p class="reserve-success-main" data-i18n="reserve.successMain">ご予約ありがとうございます。</p>
           <div class="reserve-success-box"><span class="reserve-success-label" data-i18n="reserve.successLabel">ご予約内容</span><div id="successText" class="reserve-success-when"></div><small id="successDuration" class="reserve-success-duration"></small></div>
@@ -626,7 +627,7 @@
           <button type="button" id="sumGo" class="reserve-submit reserve-sum-go" data-i18n="reserve.review">予約内容を確認する</button>
         </div>
         <div class="reserve-clinic">
-          <img src="images/panda-peek.svg" width="70" height="41" alt="">
+          <img src="images/panda-point.svg" width="92" height="77" alt="">
           <strong data-i18n="site.name">上高田整骨院</strong>
           <span data-i18n="reserve.clinicAddress">東京都中野区上高田5-47-8</span>
           <a href="tel:0353801963">03-5380-1963</a>
@@ -648,7 +649,7 @@
 
   <dialog id="confirmDialog" class="reserve-confirm" aria-labelledby="confirmTitle">
     <form method="dialog">
-      <img class="reserve-confirm-panda" src="images/panda-peek.svg" width="96" height="56" alt="">
+      <img class="reserve-confirm-panda" src="images/panda-clipboard.svg" width="84" height="87" alt="">
       <h2 id="confirmTitle" data-i18n="reserve.confirmTitle">この内容で予約しますか？</h2>
       <dl id="confirmList" class="reserve-sum-list reserve-confirm-list"></dl>
       <p class="reserve-confirm-note" data-i18n="reserve.timeHelp">予約時間から5分経過してもご来院がない場合、スタッフの判断により予約をキャンセルする場合があります。</p>

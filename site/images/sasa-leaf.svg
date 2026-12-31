@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 84 84">
+  <!-- papercut bamboo leaves hanging in the shape of 个 -->
+  <mask id="pcLeaf" maskUnits="userSpaceOnUse" x="-2" y="0" width="84" height="84">
+    <rect x="-2" y="0" width="84" height="84" fill="#000"/>
+    <g fill="#fff" stroke="none"><path d="M12 6Q26 18 40 22Q56 20 72 8L73.5 10.5Q57 25 40 26Q24 22 10 9Z"/><path transform="translate(40 24) rotate(92)" d="M0 0C5.6 -8.4 23.5 -8.4 56 0C23.5 8.4 5.6 8.4 0 0Z"/><path transform="translate(38 24) rotate(128)" d="M0 0C5 -7.9 21 -7.9 50 0C21 7.9 5 7.9 0 0Z"/><path transform="translate(42 24) rotate(54)" d="M0 0C5 -7.9 21 -7.9 50 0C21 7.9 5 7.9 0 0Z"/></g>
+    <g fill="#000"><g transform="translate(40 24) rotate(92)"><path d="M5.6 0Q22.4 -1.3 48.2 0Q22.4 1.3 5.6 0Z"/><path d="M9 -2.4Q19 -5 34.7 -1.6Q19 -2.9 9 -2.4Z"/><path d="M9 2.4Q19 5 34.7 1.6Q19 2.9 9 2.4Z"/></g><g transform="translate(38 24) rotate(128)"><path d="M5 0Q20 -1.2 43 0Q20 1.2 5 0Z"/><path d="M8 -2.2Q17 -4.7 31 -1.5Q17 -2.7 8 -2.2Z"/><path d="M8 2.2Q17 4.7 31 1.5Q17 2.7 8 2.2Z"/></g><g transform="translate(42 24) rotate(54)"><path d="M5 0Q20 -1.2 43 0Q20 1.2 5 0Z"/><path d="M8 -2.2Q17 -4.7 31 -1.5Q17 -2.7 8 -2.2Z"/><path d="M8 2.2Q17 4.7 31 1.5Q17 2.7 8 2.2Z"/></g></g>
+  </mask>
+  <rect x="-2" y="0" width="84" height="84" fill="#4f7f3a" mask="url(#pcLeaf)"/>
+</svg>

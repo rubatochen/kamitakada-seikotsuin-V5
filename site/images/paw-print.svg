@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <!-- panda paw print -->
+  <ellipse cx="20" cy="27" rx="10" ry="8.5" fill="#1c1c1c"/>
+  <circle cx="8" cy="15" r="4.2" fill="#1c1c1c"/><circle cx="16" cy="9" r="4.2" fill="#1c1c1c"/>
+  <circle cx="25" cy="9" r="4.2" fill="#1c1c1c"/><circle cx="33" cy="15" r="4.2" fill="#1c1c1c"/>
+</svg>

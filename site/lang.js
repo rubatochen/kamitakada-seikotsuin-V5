@@ -1,5 +1,8 @@
 const languageData = {
   zh: {
+    "strip.station": "西武新宿线 新井药师前站附近",
+    "strip.phone": "电话预约・咨询",
+    "faq.more": "如有其他疑问，欢迎通过电话或LINE随时咨询。",
     "skip": "跳到正文",
     "site.name": "上高田整骨院",
     "nav.about": "关于本院",
@@ -15,7 +18,7 @@ const languageData = {
     "hero.line": "官方LINE",
     "hero.webReserve": "网上预约",
     "hero.manageReserve": "修改・取消预约",
-    "hero.hours": "营业时间 10:00-19:00",
+    "hero.hours": "10:00-19:00",
     "hero.address": "东京都中野区上高田5-47-8",
     "about.label": "Greeting",
     "about.title": "为每一位患者提供贴心治疗",
@@ -117,6 +120,9 @@ const languageData = {
     "reserve.footer": "如有疑问，请通过电话联系我们。"
   },
   en: {
+    "strip.station": "Near Arai-Yakushimae Sta. (Seibu Shinjuku Line)",
+    "strip.phone": "Book or ask by phone",
+    "faq.more": "Anything else on your mind? Call us or send a LINE message anytime.",
     "skip": "Skip to main content",
     "site.name": "Kamitakada Seikotsuin",
     "nav.about": "About",
@@ -132,7 +138,7 @@ const languageData = {
     "hero.line": "Official LINE",
     "hero.webReserve": "Web Reservation",
     "hero.manageReserve": "Change / Cancel Reservation",
-    "hero.hours": "Open 10:00-19:00",
+    "hero.hours": "10:00-19:00",
     "hero.address": "5-47-8 Kamitakada, Nakano-ku, Tokyo",
     "about.label": "Greeting",
     "about.title": "Care tailored to each person",

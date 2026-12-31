@@ -71,71 +71,94 @@
   </header>
 
   <main id="main">
-    <section class="hero" id="top">
-      <div class="hero-panel">
-        <div class="hero-content">
-          <p class="pause-notice" id="pauseNotice" role="status" hidden></p>
-          <p class="hero-eyebrow" data-i18n="hero.eyebrow">新井薬師前駅近く・予約優先</p>
-          <h1 data-i18n="hero.title">地域の皆さまの健康を支える整骨院</h1>
-          <span class="stitch stitch-hero" aria-hidden="true"></span>
-          <p class="hero-copy" data-i18n="hero.copy">肩こり、腰痛、スポーツによるケガなど、お身体の悩みをお気軽にご相談ください。</p>
-          <div class="hero-actions">
-            <a class="btn btn-reserve" href="reserve.html" data-i18n="hero.webReserve">Webで予約</a>
-            <a class="btn btn-phone" href="tel:0353801963" data-i18n="hero.phone">電話 03-5380-1963</a>
-          </div>
-          <div class="hero-subactions">
-            <a class="btn-sub btn-line" href="https://lin.ee/WPW2iSV" target="_blank" rel="noopener" data-i18n="hero.line">公式LINE</a>
-            <a class="btn-sub btn-manage" href="manage.html" data-i18n="hero.manageReserve">予約変更・キャンセル</a>
-          </div>
-          <div class="hero-info">
-            <span id="heroHours" data-i18n="hero.hours">営業時間 10:00-19:00</span>
-            <span data-i18n="hero.address">東京都中野区上高田5-47-8</span>
+    <section class="h-hero" id="top">
+      <div class="h-hero-grid">
+        <figure class="h-hero-photo">
+          <img id="heroBg" class="hero-bg" alt="上高田整骨院の施術室" width="1920" height="1345" fetchpriority="high">
+          <script>
+            (function(){
+              var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+              var v={};p.forEach(function(x){v[x.type]=x.value;});
+              var m=Number(v.hour)*60+Number(v.minute);
+              document.getElementById('heroBg').src=(m>=540&&m<1140)?'images/hero-beds.webp':'images/hero-night.webp';
+            })();
+          </script>
+          <noscript><img class="hero-bg" src="images/hero-beds.webp" alt="上高田整骨院の院内"></noscript>
+          <p class="h-today" id="todayChip" hidden></p>
+        </figure>
+        <div class="h-hero-card">
+          <img class="h-hero-panda" src="images/panda-wave.svg" width="150" height="138" alt="">
+          <div class="hero-content">
+            <p class="pause-notice" id="pauseNotice" role="status" hidden></p>
+            <p class="hero-eyebrow" data-i18n="hero.eyebrow">新井薬師前駅近く・予約優先</p>
+            <h1 data-i18n="hero.title">地域の皆さまの健康を支える整骨院</h1>
+            <span class="stitch stitch-hero" aria-hidden="true"></span>
+            <p class="hero-copy" data-i18n="hero.copy">肩こり、腰痛、スポーツによるケガなど、お身体の悩みをお気軽にご相談ください。</p>
+            <div class="hero-actions">
+              <a class="btn btn-reserve" href="reserve.html" data-i18n="hero.webReserve">Webで予約</a>
+              <a class="btn btn-phone" href="tel:0353801963" data-i18n="hero.phone">電話 03-5380-1963</a>
+            </div>
+            <div class="hero-subactions">
+              <a class="btn-sub btn-line" href="https://lin.ee/WPW2iSV" target="_blank" rel="noopener" data-i18n="hero.line">公式LINE</a>
+              <a class="btn-sub btn-manage" href="manage.html" data-i18n="hero.manageReserve">予約変更・キャンセル</a>
+            </div>
           </div>
         </div>
       </div>
-      <figure class="hero-photo">
-        <img id="heroBg" class="hero-bg" alt="上高田整骨院の施術室" width="1920" height="1345" fetchpriority="high">
-        <script>
-          (function(){
-            var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
-            var v={};p.forEach(function(x){v[x.type]=x.value;});
-            var m=Number(v.hour)*60+Number(v.minute);
-            document.getElementById('heroBg').src=(m>=540&&m<1140)?'images/hero-beds.webp':'images/hero-night.webp';
-          })();
-        </script>
-        <noscript><img class="hero-bg" src="images/hero-beds.webp" alt="上高田整骨院の院内"></noscript>
-      </figure>
+      <div class="container h-strip">
+        <div class="h-strip-item">
+          <span class="h-strip-ico ico-clock" aria-hidden="true"></span>
+          <div><small data-i18n="contact.hoursLabel">営業時間</small><strong id="heroHours" data-i18n="hero.hours">10:00-19:00</strong></div>
+        </div>
+        <div class="h-strip-item">
+          <span class="h-strip-ico ico-pin" aria-hidden="true"></span>
+          <div><small data-i18n="strip.station">西武新宿線 新井薬師前駅近く</small><strong data-i18n="hero.address">東京都中野区上高田5-47-8</strong></div>
+        </div>
+        <a class="h-strip-item" href="tel:0353801963">
+          <span class="h-strip-ico ico-tel" aria-hidden="true"></span>
+          <div><small data-i18n="strip.phone">お電話でのご予約・ご相談</small><strong>03-5380-1963</strong></div>
+        </a>
+      </div>
     </section>
 
-    <section id="about" class="section about">
-      <div class="container about-grid">
-        <div class="about-text">
+    <section id="about" class="section h-about">
+      <div class="container h-about-grid">
+        <figure class="about-photo h-about-photo">
+          <img src="images/about-waiting.webp" alt="待合室。熊猫と太極ののれん、観葉植物とソファ" width="1152" height="1440" loading="lazy" decoding="async">
+          <img class="h-deco h-about-panda" src="images/panda-tea.svg" width="130" height="135" alt="" loading="lazy">
+        </figure>
+        <div class="about-text h-about-text">
+          <p class="h-kicker">GREETING</p>
           <h2 class="section-title" data-i18n="about.title">一人ひとりに寄り添う施術を</h2>
           <p class="about-lead" data-i18n="about.lead">身近で相談しやすい整骨院を目指しています。</p>
           <p data-i18n="about.text1">上高田整骨院では、現在のお身体の状態や生活習慣を丁寧に伺い、症状に合わせた施術をご提案します。</p>
           <p data-i18n="about.text2">日常のつらさからスポーツ時の違和感まで、無理なく通える落ち着いた環境でサポートします。</p>
+          <img class="h-about-bird" src="images/enaga.svg" width="230" height="152" alt="" loading="lazy">
         </div>
-        <figure class="about-photo">
-          <img src="images/about-waiting.webp" alt="待合室。熊猫と太極ののれん、観葉植物とソファ" width="1152" height="1440" loading="lazy" decoding="async">
-        </figure>
       </div>
     </section>
 
-    <section class="section features dye dye-bl">
+    <section class="section h-features dye dye-bl">
       <div class="container">
-        <h2 class="section-title" data-i18n="features.title">当院の特徴</h2>
-        <div class="feature-grid">
-          <article class="feature">
+        <div class="h-head">
+          <p class="h-kicker">FEATURES</p>
+          <h2 class="section-title" data-i18n="features.title">当院の特徴</h2>
+        </div>
+        <div class="feature-grid h-feature-grid">
+          <article class="feature h-feature">
+            <div class="h-feature-art"><img src="images/panda-clipboard.svg" width="120" height="124" alt="" loading="lazy"></div>
             <span class="seal" aria-hidden="true">聴</span>
             <h3 data-i18n="features.item1.title">丁寧なカウンセリング</h3>
             <p data-i18n="features.item1.text">はじめての方にも安心していただけるよう、痛みや不安をしっかり伺います。</p>
           </article>
-          <article class="feature">
+          <article class="feature h-feature">
+            <div class="h-feature-art"><img src="images/panda-stretch.svg" width="110" height="92" alt="" loading="lazy"></div>
             <span class="seal" aria-hidden="true">合</span>
             <h3 data-i18n="features.item2.title">状態に合わせた施術</h3>
             <p data-i18n="features.item2.text">マニュアル通りではなく、身体の状態を見ながら無理のない施術を行います。</p>
           </article>
-          <article class="feature">
+          <article class="feature h-feature">
+            <div class="h-feature-art"><img src="images/panda-happy.svg" width="120" height="98" alt="" loading="lazy"></div>
             <span class="seal" aria-hidden="true">動</span>
             <h3 data-i18n="features.item3.title">スポーツ障害にも対応</h3>
             <p data-i18n="features.item3.text">部活動や運動によるケガ、違和感、競技復帰までご相談いただけます。</p>
@@ -144,22 +167,32 @@
       </div>
     </section>
 
-    <section id="service" class="section service">
+    <section id="service" class="section h-service">
+      <img class="h-deco h-service-sasa" src="images/sasa.svg" width="150" height="112" alt="" loading="lazy">
       <div class="container">
-        <h2 class="section-title" data-i18n="service.title">施術内容</h2>
-        <dl class="service-list">
-          <div class="service-item"><dt data-i18n="service.shoulder.title">肩こり</dt><dd data-i18n="service.shoulder.text">デスクワークや姿勢の乱れによる首・肩まわりのつらさを整えます。</dd></div>
-          <div class="service-item"><dt data-i18n="service.back.title">腰痛</dt><dd data-i18n="service.back.text">慢性的な腰の重さから急な痛みまで、状態に合わせて対応します。</dd></div>
-          <div class="service-item"><dt data-i18n="service.sports.title">スポーツ障害</dt><dd data-i18n="service.sports.text">捻挫、肉離れ、関節の違和感など、運動を続けたい方を支えます。</dd></div>
-          <div class="service-item"><dt data-i18n="service.pelvis.title">骨盤・姿勢調整</dt><dd data-i18n="service.pelvis.text">姿勢や身体のバランスを整え、負担の少ない動きを目指します。</dd></div>
+        <div class="h-head">
+          <p class="h-kicker">SERVICE</p>
+          <h2 class="section-title" data-i18n="service.title">施術内容</h2>
+        </div>
+        <dl class="service-list h-service-list">
+          <div class="service-item h-service-item" data-kanji="肩"><span class="h-num">01</span><dt data-i18n="service.shoulder.title">肩こり</dt><dd data-i18n="service.shoulder.text">デスクワークや姿勢の乱れによる首・肩まわりのつらさを整えます。</dd></div>
+          <div class="service-item h-service-item" data-kanji="腰"><span class="h-num">02</span><dt data-i18n="service.back.title">腰痛</dt><dd data-i18n="service.back.text">慢性的な腰の重さから急な痛みまで、状態に合わせて対応します。</dd></div>
+          <div class="service-item h-service-item" data-kanji="動"><span class="h-num">03</span><dt data-i18n="service.sports.title">スポーツ障害</dt><dd data-i18n="service.sports.text">捻挫、肉離れ、関節の違和感など、運動を続けたい方を支えます。</dd></div>
+          <div class="service-item h-service-item" data-kanji="整"><span class="h-num">04</span><dt data-i18n="service.pelvis.title">骨盤・姿勢調整</dt><dd data-i18n="service.pelvis.text">姿勢や身体のバランスを整え、負担の少ない動きを目指します。</dd></div>
         </dl>
       </div>
     </section>
 
-    <section id="flow" class="section flow dye">
+    <section id="flow" class="section h-flow dye">
       <div class="container">
-        <h2 class="section-title" data-i18n="flow.title">来院の流れ</h2>
-        <ol class="flow-list">
+        <div class="h-head h-head-row">
+          <div>
+            <p class="h-kicker">FLOW</p>
+            <h2 class="section-title" data-i18n="flow.title">来院の流れ</h2>
+          </div>
+          <img class="h-flow-panda" src="images/panda-point.svg" width="150" height="126" alt="" loading="lazy">
+        </div>
+        <ol class="flow-list h-flow-list">
           <li><span class="flow-num" aria-hidden="true">一</span><h3 data-i18n="flow.step1.title">ご予約</h3><p data-i18n="flow.step1.text">電話またはWeb予約をご利用ください。</p></li>
           <li><span class="flow-num" aria-hidden="true">二</span><h3 data-i18n="flow.step2.title">受付</h3><p data-i18n="flow.step2.text">受付後、必要事項をご記入いただきます。</p></li>
           <li><span class="flow-num" aria-hidden="true">三</span><h3 data-i18n="flow.step3.title">問診</h3><p data-i18n="flow.step3.text">症状や生活習慣を確認します。</p></li>
@@ -169,10 +202,13 @@
       </div>
     </section>
 
-    <section id="gallery" class="section gallery">
+    <section id="gallery" class="section h-gallery">
       <div class="container">
-        <h2 class="section-title" data-i18n="gallery.title">院内写真</h2>
-        <div class="gallery-grid">
+        <div class="h-head">
+          <p class="h-kicker">GALLERY</p>
+          <h2 class="section-title" data-i18n="gallery.title">院内写真</h2>
+        </div>
+        <div class="gallery-grid h-gallery-grid">
           <img src="images/gallery-front.webp" alt="上高田整骨院の外観と入口" width="1536" height="1152" loading="lazy" decoding="async">
           <img src="images/gallery-waiting.webp" alt="待合室のソファと掛け軸" width="1100" height="1375" loading="lazy" decoding="async">
           <img src="images/gallery-panda.webp" alt="受付で迎えてくれる熊猫のぬいぐるみとお菓子" width="1100" height="1375" loading="lazy" decoding="async">
@@ -180,9 +216,14 @@
       </div>
     </section>
 
-    <section id="faq" class="section faq dye dye-bl">
+    <section id="faq" class="section faq h-faq dye dye-bl">
       <div class="container faq-grid">
-        <h2 class="section-title" data-i18n="faq.title">よくある質問</h2>
+        <div class="h-faq-side">
+          <p class="h-kicker">FAQ</p>
+          <h2 class="section-title" data-i18n="faq.title">よくある質問</h2>
+          <img class="h-faq-panda" src="images/panda-read.svg" width="150" height="156" alt="" loading="lazy">
+          <p class="h-faq-more" data-i18n="faq.more">ほかにも気になることがあれば、お電話・LINEでお気軽にどうぞ。</p>
+        </div>
         <div class="faq-list">
           <article class="faq-item">
             <button class="faq-question" type="button" aria-expanded="false" data-i18n="faq.q1">予約は必要ですか？</button>
@@ -200,9 +241,10 @@
       </div>
     </section>
 
-    <section id="contact" class="section contact">
+    <section id="contact" class="section contact h-contact">
       <div class="container contact-grid">
         <div class="contact-info">
+          <p class="h-kicker">CONTACT</p>
           <h2 class="section-title" data-i18n="contact.title">お問い合わせ</h2>
           <dl class="contact-list">
             <div><dt data-i18n="contact.phoneLabel">電話</dt><dd><a class="contact-phone" href="tel:0353801963">03-5380-1963</a></dd></div>
@@ -214,7 +256,8 @@
             <a class="btn-sub btn-line" href="https://lin.ee/WPW2iSV" target="_blank" rel="noopener" data-i18n="contact.lineButton">公式LINE</a>
           </div>
         </div>
-        <div class="map-area">
+        <div class="map-area h-map">
+          <img class="h-map-panda" src="images/panda-peek-side.svg" width="70" height="92" alt="" loading="lazy">
           <iframe title="上高田整骨院の地図" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d25915.164591864974!2d139.68015359999998!3d35.7164888!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6018f2a184497f5d%3A0x4ca10d6960815183!2z5LiK6auY55Sw5pW06aqo6ZmiIEDmlrDkupXolqzluKvliY3pp4U!5e0!3m2!1sja!2sjp!4v1783646563985!5m2!1sja!2sjp" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
           <a class="map-link" href="https://maps.google.com/?q=東京都中野区上高田5-47-8" target="_blank" rel="noopener" data-i18n="contact.mapButton">Googleマップで開く</a>
         </div>
@@ -222,7 +265,8 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer h-footer">
+    <div class="h-paws" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="container footer-inner">
       <div>
         <img class="footer-mark" src="images/logo-96.webp" width="48" height="48" alt="" loading="lazy">
@@ -428,9 +472,9 @@
       const contactHours=document.getElementById('contactHours');
       const pauseNotice=document.getElementById('pauseNotice');
       const T={
-        ja:{prefix:'営業時間 ',days:['日','月','火','水','木','金','土'],closed:d=>`${d}休み`,closedAll:'休業',sep:'・',range:(a,b)=>`${a}〜${b}`,pause:d=>`現在、臨時休業中です。再開予定日：${d}`,date:(m,d)=>`${m}月${d}日`},
-        zh:{prefix:'营业时间 ',days:['周日','周一','周二','周三','周四','周五','周六'],closed:d=>`${d}休息`,closedAll:'休业',sep:'・',range:(a,b)=>`${a}至${b}`,pause:d=>`目前临时休业中。预计恢复营业：${d}`,date:(m,d)=>`${m}月${d}日`},
-        en:{prefix:'Open ',days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],closed:d=>`closed ${d}`,closedAll:'Closed',sep:', ',range:(a,b)=>`${a}–${b}`,pause:d=>`We are temporarily closed. Expected to reopen: ${d}`,date:(m,d)=>`${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]} ${d}`}
+        ja:{prefix:'',todayOpen:(a,b)=>`本日 ${a}〜${b}`,todayDone:'本日の受付は終了しました',todayClosed:'本日は休診日です',todayPaused:'ただいま臨時休業中です',days:['日','月','火','水','木','金','土'],closed:d=>`${d}休み`,closedAll:'休業',sep:'・',range:(a,b)=>`${a}〜${b}`,pause:d=>`現在、臨時休業中です。再開予定日：${d}`,date:(m,d)=>`${m}月${d}日`},
+        zh:{prefix:'',todayOpen:(a,b)=>`今天 ${a}〜${b}`,todayDone:'今天的受理已结束',todayClosed:'今天休息',todayPaused:'目前临时休业中',days:['周日','周一','周二','周三','周四','周五','周六'],closed:d=>`${d}休息`,closedAll:'休业',sep:'・',range:(a,b)=>`${a}至${b}`,pause:d=>`目前临时休业中。预计恢复营业：${d}`,date:(m,d)=>`${m}月${d}日`},
+        en:{prefix:'',todayOpen:(a,b)=>`Today ${a}–${b}`,todayDone:'Closed for today',todayClosed:'Closed today',todayPaused:'Temporarily closed',days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],closed:d=>`closed ${d}`,closedAll:'Closed',sep:', ',range:(a,b)=>`${a}–${b}`,pause:d=>`We are temporarily closed. Expected to reopen: ${d}`,date:(m,d)=>`${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]} ${d}`}
       };
       let data=null;
       let lang=window.getPreferredLanguage?window.getPreferredLanguage():'ja';
@@ -467,6 +511,7 @@
           heroHours.textContent=t.prefix+text;
           contactHours.textContent=text;
         }
+        renderToday(t);
         if(data.paused&&data.reopeningDate){
           const [,m,d]=String(data.reopeningDate).split('-').map(Number);
           const label=m&&d?t.date(m,d):data.reopeningDate;
@@ -479,17 +524,36 @@
           pauseNotice.hidden=true;
         }
       }
-      fetch('/api/status',{cache:'no-store'})
-        .then(r=>r.ok?r.json():null)
-        .then(j=>{data=j;render();})
-        .catch(()=>{});
+      // Small chip on the hero photo: today's hours, or why today is closed.
+      let todayClosed=false;
+      function renderToday(t){
+        const chip=document.getElementById('todayChip'); if(!chip||!data) return;
+        const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));
+        const dow=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday);
+        const h=data.businessHours?data.businessHours[String(dow)]:null;
+        const now=Number(p.hour)*60+Number(p.minute);
+        const toMin=v=>{const [a,b]=v.split(':').map(Number);return a*60+b;};
+        let text, state;
+        if(data.paused){ text=t.todayPaused; state='off'; }
+        else if(todayClosed||!validRange(h)){ text=t.todayClosed; state='off'; }
+        else if(now>=toMin(h[1])){ text=t.todayDone; state='off'; }
+        else { text=t.todayOpen(h[0],h[1]); state='on'; }
+        chip.textContent=text; chip.dataset.state=state; chip.hidden=false;
+      }
+      Promise.all([
+        fetch('/api/status',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+        fetch('/api/calendar?days=1',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)
+      ]).then(([j,c])=>{
+        todayClosed=!!(c&&Array.isArray(c.dates)&&c.dates[0]&&c.dates[0].closed);
+        data=j; render();
+      });
       document.getElementById('language')?.addEventListener('change',e=>{lang=e.target.value;render();});
     })();
   </script>
   <script>
     // Reveal blocks once as they scroll into view (hidden state lives in style.css).
     (function(){
-      const sel='.section-title,.about-text > p,.about-photo,.feature,.service-item,.flow-list > li,.gallery-grid > img,.faq-item,.contact-list > div,.contact-actions,.map-area';
+      const sel='.section-title,.h-kicker,.about-text > p,.about-photo,.feature,.service-item,.flow-list > li,.gallery-grid > img:not(.h-deco),.faq-item,.contact-list > div,.contact-actions,.map-area,.h-strip-item,.h-flow-panda,.h-faq-panda';
       try{
         const items=[...document.querySelectorAll(sel)];
         // Stagger siblings of the same kind (e.g. the three features, the five flow steps).

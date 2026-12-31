@@ -1,26 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 162 164">
-  <!-- onigiri-shaped panda hugging a bamboo shoot -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 2 200 164">
+  <!-- the same panda hugging a bamboo culm -->
+  <g fill="#fff" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="46" cy="30" rx="15" ry="14" stroke-width="7"/><ellipse cx="114" cy="30" rx="15" ry="14" stroke-width="7"/><path d="M80 20C114 20 128 44 134 74C141 104 156 128 150 144C144 158 118 160 80 160C42 160 16 158 10 144C4 128 19 104 26 74C32 44 46 20 80 20Z" stroke-width="10"/></g>
   <ellipse cx="46" cy="30" rx="15" ry="14" fill="#1c1c1c"/>
   <ellipse cx="114" cy="30" rx="15" ry="14" fill="#1c1c1c"/>
   <path d="M80 20C114 20 128 44 134 74C141 104 156 128 150 144C144 158 118 160 80 160C42 160 16 158 10 144C4 128 19 104 26 74C32 44 46 20 80 20Z" fill="#fff" stroke="#1c1c1c" stroke-width="3.5" stroke-linejoin="round"/>
-  <!-- the black "shawl": both front legs meet across the chest under the chin -->
-  <clipPath id="pandaBody"><path d="M80 20C114 20 128 44 134 74C141 104 156 128 150 144C144 158 118 160 80 160C42 160 16 158 10 144C4 128 19 104 26 74C32 44 46 20 80 20Z"/></clipPath>
-  <path clip-path="url(#pandaBody)" d="M8 76Q80 124 152 76L156 102Q80 128 4 102Z" fill="#1c1c1c"/>
+  <clipPath id="pHappy"><path d="M80 20C114 20 128 44 134 74C141 104 156 128 150 144C144 158 118 160 80 160C42 160 16 158 10 144C4 128 19 104 26 74C32 44 46 20 80 20Z"/></clipPath>
   <path d="M14 140C14 128 30 122 50 124C66 126 72 136 70 146C68 156 52 160 34 158C20 157 14 150 14 140Z" fill="#1c1c1c"/>
   <path d="M146 140C146 128 130 122 110 124C94 126 88 136 90 146C92 156 108 160 126 158C140 157 146 150 146 140Z" fill="#1c1c1c"/>
-  <path d="M100 154L132 52" stroke="#5f9a45" stroke-width="7.5" stroke-linecap="round"/>
-  <path d="M101.1 131.9L111.7 135.3M119.6 72.8L130.3 76.1" stroke="#3f6b2e" stroke-width="2.6" stroke-linecap="round"/>
-  <path d="M131 55C128 46 130 38 136 32C138 41 136 49 131 55Z" fill="#8fbd6c"/>
-  <path d="M132 57C138 50 146 48 152 49C147 55 140 58 132 57Z" fill="#a9d18a"/>
-  <path d="M24 94C34 86 52 88 62 96C70 103 68 114 58 118C46 122 30 118 22 110C17 104 18 98 24 94Z" fill="#1c1c1c" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke"/>
-  <ellipse cx="58" cy="108" rx="6" ry="4.6" transform="rotate(-30 58 108)" fill="#fff" opacity=".28"/>
-  <path d="M136 94C126 86 108 88 98 96C90 103 92 114 102 118C114 122 130 118 138 110C143 104 142 98 136 94Z" fill="#1c1c1c" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke"/>
-  <ellipse cx="102" cy="108" rx="6" ry="4.6" transform="rotate(30 102 108)" fill="#fff" opacity=".28"/>
-  <!-- face after the logo: tilted eye patches, small nose, smile -->
+  <path d="M80 20C114 20 128 44 134 74C141 104 156 128 150 144C144 158 118 160 80 160C42 160 16 158 10 144C4 128 19 104 26 74C32 44 46 20 80 20Z" fill="none" stroke="#1c1c1c" stroke-width="3.5" stroke-linejoin="round"/>
   <ellipse cx="63" cy="58" rx="10.5" ry="8" transform="rotate(-28 63 58)" fill="#1c1c1c"/>
   <ellipse cx="97" cy="58" rx="10.5" ry="8" transform="rotate(28 97 58)" fill="#1c1c1c"/>
-  <circle cx="65" cy="56" r="2.5" fill="#fff"/>
-  <circle cx="95" cy="56" r="2.5" fill="#fff"/>
+  <path d="M59 58.5q4-5 8 0M93 58.5q4-5 8 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
   <ellipse cx="80" cy="70" rx="4.8" ry="3.6" fill="#1c1c1c"/>
   <path d="M80 73.4V78M71 77.6q4.5 5.6 9 .4q4.5 5.2 9-.4" fill="none" stroke="#1c1c1c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path transform="translate(135.7 44) rotate(34)" d="M0 0C9.5 -6.5 24.7 -6.5 38 0C24.7 6.5 9.5 6.5 0 0Z" fill="#8fbd6c" stroke="#1c1c1c" stroke-width="2.4" stroke-linejoin="round"/>
+  <path transform="translate(136.9 42) rotate(4)" d="M0 0C11 -7 28.6 -7 44 0C28.6 7 11 7 0 0Z" fill="#a9d18a" stroke="#1c1c1c" stroke-width="2.4" stroke-linejoin="round"/>
+  <path transform="translate(150.6 18) rotate(14)" d="M0 0C9.5 -6.5 24.7 -6.5 38 0C24.7 6.5 9.5 6.5 0 0Z" fill="#8fbd6c" stroke="#1c1c1c" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M74 152L154 12" stroke="#1c1c1c" stroke-width="16"/>
+  <path d="M74.9 150.5L153.1 13.5" stroke="#6fa553" stroke-width="10.5"/>
+  <path d="M73.10000000000001 149L149.70000000000002 15" stroke="#9ccb7c" stroke-width="2.4"/>
+  <path transform="translate(81.4 139) rotate(29.7)" d="M-7.5 0H7.5" stroke="#1c1c1c" stroke-width="3" stroke-linecap="round"/>
+  <path transform="translate(119.7 72) rotate(29.7)" d="M-7.5 0H7.5" stroke="#1c1c1c" stroke-width="3" stroke-linecap="round"/>
+  <path transform="translate(138 40) rotate(29.7)" d="M-7.5 0H7.5" stroke="#1c1c1c" stroke-width="3" stroke-linecap="round"/>
+  <g clip-path="url(#pHappy)">
+    <path d="M14 88Q46 116 78 122" fill="none" stroke="#fff" stroke-width="32" stroke-linecap="round"/>
+    <path d="M14 88Q46 116 78 122" fill="none" stroke="#1c1c1c" stroke-width="25" stroke-linecap="round"/>
+    <path d="M146 88Q124 97 101 103" fill="none" stroke="#fff" stroke-width="32" stroke-linecap="round"/>
+    <path d="M146 88Q124 97 101 103" fill="none" stroke="#1c1c1c" stroke-width="25" stroke-linecap="round"/>
+  </g>
+  <path d="M134 74C141 104 156 128 150 144C144 158 118 160 80 160C42 160 16 158 10 144C4 128 19 104 26 74" fill="none" stroke="#1c1c1c" stroke-width="3.5" stroke-linejoin="round"/>
 </svg>

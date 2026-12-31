@@ -420,32 +420,164 @@
       .a-quick .lbl{width:100%;margin:0 0 2px}
       .a-quick .a-btn{flex:1;min-height:40px;font-size:14px}
     }
+
+    /* ================= V18.37 admin redesign: ink sidebar / right rail / bottom tabs on phones ================= */
+    .a-ico{display:inline-block;width:20px;height:20px;flex:0 0 auto;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+    .ico-cal{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2.5'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4M7.5 14h3M13.5 14h3M7.5 17.5h3'/%3E%3C/svg%3E")}
+    .ico-search{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L21 21'/%3E%3C/svg%3E")}
+    .ico-gear{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3.2'/%3E%3Cpath d='M12 2.5v3M12 18.5v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M2.5 12h3M18.5 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1'/%3E%3C/svg%3E")}
+    .a-side-panda{display:none}
+
+    /* --- wide screens: sidebar --- */
+    @media (min-width:861px){
+      .a-app:not([hidden]){display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh}
+      .a-side{position:sticky;top:0;height:100vh;margin:0;border:0;background:#1c1c1c!important;backdrop-filter:none;-webkit-backdrop-filter:none;color:#fff;overflow-y:auto;overflow-x:hidden;isolation:isolate}
+      .a-side::before{content:"";position:absolute;inset:0;z-index:-1;background:url("images/bamboo.svg") left -70px bottom/auto 70% no-repeat;opacity:.1;pointer-events:none}
+      .a-side .a-top-inner{min-height:100%;max-width:none;margin:0;padding:22px 14px 16px;display:flex;flex-direction:column;align-items:stretch;gap:16px}
+      .a-side .a-brand{flex-direction:column;align-items:flex-start;gap:6px;padding:0 8px 16px;border-bottom:1px solid rgba(255,255,255,.1);color:#fff;font-size:17px;white-space:normal}
+      .a-side .a-brand img{width:46px;height:46px;background:#fff;box-shadow:0 0 0 2px #fff}
+      .a-side .a-brand .nm{letter-spacing:.06em}
+      .a-side .a-brand small{display:block;color:rgba(255,255,255,.6);font-size:12px}
+      .a-side .a-tabs{flex-direction:column;gap:4px;padding:0;background:transparent}
+      .a-side .a-tabs button{position:relative;display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:46px;padding:0 14px;border-radius:10px;color:rgba(255,255,255,.7);font-size:14px;text-align:left}
+      .a-side .a-tabs button:hover{background:rgba(255,255,255,.06);color:#fff}
+      .a-side .a-tabs button[aria-selected="true"]{background:rgba(255,255,255,.11);color:#fff;box-shadow:none}
+      .a-side .a-tabs button[aria-selected="true"]::before{content:"";position:absolute;left:0;top:11px;bottom:11px;width:3px;border-radius:2px;background:var(--kincha-light)}
+      .a-side-panda{display:block;width:96px;height:auto;margin:auto auto 0}
+      .a-side .a-top-right{margin:0;flex-direction:column;align-items:stretch;gap:8px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1)}
+      .a-side #soundControls .a-btn{width:100%}
+      .a-side .a-btn{justify-content:flex-start;background:transparent;border-color:rgba(255,255,255,.16);color:#fff}
+      .a-side .a-btn:hover{border-color:rgba(255,255,255,.5)}
+      .a-side .a-btn.ghost{border-color:transparent;color:rgba(255,255,255,.7)}
+      .a-side .a-seg{border-color:rgba(255,255,255,.16)}
+      .a-side .a-seg button{flex:1;color:rgba(255,255,255,.75)}
+      .a-side .a-seg button.active{background:#fff;color:#1c1c1c}
+      .a-side .a-lang{display:flex}
+      .a-side .a-notify .dot{background:#6d6f69}
+      .a-side .a-notify[aria-pressed="true"] .dot{background:var(--kincha-light);box-shadow:0 0 0 3px rgba(156,196,127,.25)}
+      body.night-mode .a-side{background:#0b0b0b!important;box-shadow:inset -1px 0 0 rgba(255,255,255,.06)}
+      .a-app>main.a-wrap{max-width:1320px;width:100%;margin:0;padding:24px 30px 90px;box-sizing:border-box}
+      .a-savebar{left:calc(50% + 112px);width:min(1100px,calc(100% - 270px))}
+      .a-toasts{left:calc(50% + 112px)}
+    }
+
+    /* --- day view: timeline + right rail --- */
+    .a-dayhead h1{font-size:24px}
+    .a-day-grid{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:18px;align-items:start}
+    .a-day-main{min-width:0}
+    .a-day-rail{order:2;position:sticky;top:18px;display:grid;gap:12px;min-width:0}
+    .a-rail-card{padding:14px 14px 12px;border:1px solid var(--rule);border-radius:12px;background:var(--shiro)}
+    .a-rail-title{margin:0 0 8px;font-size:12px;font-weight:700;color:var(--nezumi);letter-spacing:.04em}
+    .a-day-rail .a-week{grid-template-columns:repeat(7,minmax(0,1fr));overflow:visible;margin:0;padding:0;gap:4px}
+    .a-day-rail .a-day{padding:4px 0 3px}
+    .a-day-rail .a-summary{flex-direction:column;flex-wrap:nowrap;margin:0;border-radius:12px}
+    .a-day-rail .a-stat{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;flex:none;padding:12px 16px;border-right:0;border-bottom:1px solid var(--rule)}
+    .a-day-rail .a-stat small{flex:1 0 100%;font-size:11px}
+    .a-day-rail .a-stat strong{font-size:22px}
+    .a-day-rail .a-stat.next{border-bottom:0}
+    .a-day-rail .a-stat.next strong{font-size:15px;white-space:normal;line-height:1.5;font-family:var(--sans);font-weight:700}
+    .a-rail-panda{display:block;width:80px;height:auto;margin:0 auto 12px}
+    body.night-mode .a-group img{filter:brightness(1.55) saturate(.8)}
+    body.night-mode .a-rail-panda,body.night-mode #searchResults .a-empty::before{filter:drop-shadow(0 0 .6px #d8d9d3) drop-shadow(0 0 .6px #d8d9d3)}
+    @media (max-width:1180px){
+      .a-day-grid{grid-template-columns:minmax(0,1fr)}
+      .a-day-rail{order:0;position:static}
+      .a-rail-card{padding:0;border:0;background:transparent}
+      .a-rail-title,.a-rail-panda{display:none}
+      .a-day-rail .a-week{grid-template-columns:repeat(14,minmax(44px,1fr));overflow-x:auto;padding-bottom:4px}
+      .a-day-rail .a-summary{flex-direction:row;flex-wrap:wrap}
+      .a-day-rail .a-stat{flex:1 1 auto;padding:9px 16px;border-bottom:0;border-right:1px solid var(--rule)}
+      .a-day-rail .a-stat small{flex:0 0 auto}
+      .a-day-rail .a-stat strong{font-size:18px}
+      .a-day-rail .a-stat.next{flex:2 1 220px;border-right:0}
+    }
+
+    .a-day-rail>*,.a-day-grid>*{min-width:0}
+    @media (max-width:640px){
+      .a-day-rail .a-stat{flex:1 1 40%;padding:8px 12px;border-bottom:1px solid var(--rule)}
+      .a-day-rail .a-stat:nth-child(2){border-right:0}
+      .a-day-rail .a-stat.cap{flex-basis:100%;border-right:0}
+      .a-day-rail .a-stat.next{flex-basis:100%;border-bottom:0}
+      .a-day-rail .a-stat strong{font-size:16px}
+    }
+    /* --- list / search --- */
+    .a-search{padding:14px;border:1px solid var(--rule);border-radius:12px;background:var(--shiro)}
+    #searchResults .a-empty::before{content:"";display:block;width:120px;height:124px;margin:0 auto 12px;background:url("images/panda-read.svg") center/contain no-repeat}
+    #searchResults .a-empty{padding:40px 20px}
+
+    /* --- settings group headings --- */
+    .a-group{display:flex;align-items:center;gap:10px;margin:4px 4px 0;font-family:var(--serif);font-size:16px;font-weight:700;color:var(--sumi)}
+    .a-group img{width:auto;height:34px}
+    .a-col>.a-group:not(:first-child){margin-top:14px}
+
+    /* --- login: ink panel with the waving panda + form --- */
+    .a-login{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:760px;margin:11vh auto 0;padding:0;border:0;border-radius:18px;background:transparent;text-align:left;box-shadow:0 30px 70px rgba(0,0,0,.14);overflow:hidden}
+    .a-login::before{display:none}
+    .a-login-art{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:380px;padding:32px 30px 0;background:#1c1c1c;color:#fff;isolation:isolate}
+    .a-login-art::before{content:"";position:absolute;inset:0;z-index:-1;background:url("images/bamboo.svg") right -40px bottom/auto 120% no-repeat;opacity:.14}
+    .a-login-art::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--bamboo-line-light)}
+    .a-login-kicker{margin:0;font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--kincha-light)}
+    .a-login-art strong{display:block;margin-top:6px;font-family:var(--serif);font-size:24px;letter-spacing:.08em}
+    .a-login .a-login-art img{width:150px;height:auto;margin:0 auto -6px}
+    .a-login-form{margin:0;padding:40px 34px;border:0;border-radius:0;text-align:center}
+    .a-login .a-login-form img{width:60px;height:60px;margin:0 auto 10px}
+    body.night-mode .a-login-art{background:#0b0b0b}
+    body.night-mode .a-login{box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06)}
+
+    /* --- phones / narrow: top bar + bottom tab bar --- */
+    @media (max-width:860px){
+      .a-side{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(244,244,241,.97)}
+      body.night-mode .a-side{background:rgba(20,20,20,.97)}
+      .a-side .a-tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;order:0;width:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:6px 10px calc(6px + env(safe-area-inset-bottom));border-radius:0;background:rgba(28,28,28,.97);box-shadow:0 -8px 24px rgba(0,0,0,.16)}
+      body.night-mode .a-side .a-tabs{background:rgba(11,11,11,.97);border-top:1px solid #2a2b27}
+      .a-side .a-tabs button{display:grid;justify-items:center;align-content:center;gap:2px;min-height:52px;padding:0;border-radius:10px;color:rgba(255,255,255,.6);font-size:11px}
+      .a-side .a-tabs button[aria-selected="true"]{background:rgba(255,255,255,.1);color:#fff;box-shadow:none}
+      .a-side .a-tabs button[aria-selected="true"] .a-ico{color:var(--kincha-light)}
+      body.admin-page{padding-bottom:70px}
+      .a-savebar{bottom:80px}
+      .a-toasts{bottom:84px}
+      .a-login{grid-template-columns:1fr;margin:5vh 14px 0}
+      .a-login-art{min-height:0;display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:10px;padding:22px 22px 0}
+      .a-login-kicker{grid-column:1;grid-row:1;align-self:start}
+      .a-login-art strong{grid-column:1;grid-row:2;font-size:20px;margin:0 0 18px;white-space:nowrap}
+      .a-login .a-login-art img{grid-column:2;grid-row:1/3}
+      .a-login .a-login-art img{width:104px;margin:0 0 -4px auto}
+      .a-login-form{padding:28px 22px}
+    }
   </style>
 </head>
 <body class="admin-page">
 
 <!-- ===================== login ===================== -->
 <main id="login" class="a-wrap" hidden>
-  <div class="a-login a-panel">
-    <img src="images/logo-192.webp" width="72" height="72" alt="">
-    <h1 data-i18n="adminTitle">予約管理</h1>
-    <p class="a-muted">上高田整骨院</p>
-    <input id="pw" class="a-input" type="password" data-i18n-placeholder="adminPassword" placeholder="管理者パスワード" autocomplete="current-password">
-    <button class="a-btn primary" style="width:100%" type="button" data-act="login" data-i18n="login">ログイン</button>
-    <p id="err" class="a-error"></p>
+  <div class="a-login">
+    <div class="a-login-art">
+      <p class="a-login-kicker">STAFF ONLY</p>
+      <strong>上高田整骨院</strong>
+      <img src="images/panda-wave.svg" width="150" height="138" alt="">
+    </div>
+    <div class="a-login-form a-panel">
+      <img src="images/logo-192.webp" width="64" height="64" alt="">
+      <h1 data-i18n="adminTitle">予約管理</h1>
+      <p class="a-muted">上高田整骨院</p>
+      <input id="pw" class="a-input" type="password" data-i18n-placeholder="adminPassword" placeholder="管理者パスワード" autocomplete="current-password">
+      <button class="a-btn primary" style="width:100%" type="button" data-act="login" data-i18n="login">ログイン</button>
+      <p id="err" class="a-error"></p>
+    </div>
   </div>
 </main>
 
 <!-- ===================== app ===================== -->
-<div id="app" hidden>
-  <header class="a-top">
+<div id="app" class="a-app" hidden>
+  <header class="a-top a-side">
     <div class="a-top-inner">
       <div class="a-brand"><img src="images/logo-96.webp" width="34" height="34" alt="上高田整骨院"><span class="nm">上高田整骨院</span><small data-i18n="adminTitle">予約管理</small></div>
       <nav class="a-tabs" role="tablist">
-        <button role="tab" data-tab="day" aria-selected="true" data-i18n="tabDay">予約表</button>
-        <button role="tab" data-tab="list" aria-selected="false" data-i18n="tabList">一覧・検索</button>
-        <button role="tab" data-tab="settings" aria-selected="false" data-i18n="tabSettings">設定</button>
+        <button role="tab" data-tab="day" aria-selected="true"><i class="a-ico ico-cal" aria-hidden="true"></i><span data-i18n="tabDay">予約表</span></button>
+        <button role="tab" data-tab="list" aria-selected="false"><i class="a-ico ico-search" aria-hidden="true"></i><span data-i18n="tabList">一覧・検索</span></button>
+        <button role="tab" data-tab="settings" aria-selected="false"><i class="a-ico ico-gear" aria-hidden="true"></i><span data-i18n="tabSettings">設定</span></button>
       </nav>
+      <img class="a-side-panda" src="images/panda-tea.svg" width="104" height="108" alt="">
       <div class="a-top-right">
         <div id="soundControls" role="group" aria-label="予約通知の音声設定">
           <button type="button" class="a-btn a-notify" id="notifyToggle" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span id="notifyLabel">通知：オフ</span></button>
@@ -477,19 +609,29 @@
         <button class="a-btn primary act" type="button" data-act="new" data-i18n="newBooking">＋ 予約を入れる</button>
       </div>
 
-      <div id="week" class="a-week" aria-label="14日間"></div>
+      <div class="a-day-grid">
+      <aside class="a-day-rail">
+      <div class="a-rail-card">
+        <p class="a-rail-title" data-i18n="railWeek">14日間</p>
+        <div id="week" class="a-week" aria-label="14日間"></div>
+      </div>
 
       <div class="a-summary">
         <div class="a-stat"><small data-i18n="reservationCount">予約人数</small><strong id="statCount">0</strong><span data-i18n="peopleUnit">名</span></div>
         <div class="a-stat"><small data-i18n="reservationTotalTime">施術時間の合計</small><strong id="statTime">0</strong></div>
         <div class="a-stat cap"><small data-i18n="capDay">枠数</small><strong id="statCap">1</strong><span id="statCapNote"></span><button class="a-link" type="button" id="capEditBtn" data-act="edit-day-cap" data-i18n="capChange">変更</button></div>
         <div class="a-stat next"><small id="statNextLabel" data-i18n="nextBooking">次の予約</small><strong id="statNext">—</strong></div>
+        <img class="a-rail-panda" src="images/panda-clipboard.svg" width="86" height="89" alt="">
       </div>
+      </aside>
+      <div class="a-day-main">
 
       <div id="dayOff" class="a-dayoff" role="status" hidden></div>
       <div id="timeline" class="a-timeline"></div>
       <p class="a-hint" data-i18n="timelineHint">予約表の空いているところを押すと、その時間で予約を入れられます。</p>
       <details id="cancelled" class="a-cancelled" hidden><summary></summary><ul></ul></details>
+      </div>
+      </div>
     </section>
 
     <!-- ============ list / search ============ -->
@@ -506,6 +648,7 @@
     <section id="tab-settings" hidden>
       <div class="a-settings">
         <div class="a-col">
+          <h3 class="a-group"><img src="images/sasa.svg" width="34" height="26" alt=""><span data-i18n="groupBooking">予約の受け方</span></h3>
           <section class="a-panel">
             <h2 data-i18n="capTitle">同時に受けられる人数（枠）</h2>
             <p class="a-muted" data-i18n="capHelp">通常のご予約は指名なしで、空いている枠に入ります。枠は最大3つ。時間帯ごとに数を変えられます。</p>
@@ -524,6 +667,7 @@
             <div id="menusEditor"></div>
             <button class="a-btn small" type="button" data-act="add-menu" data-i18n="addMenu">＋ メニューを追加</button>
           </section>
+          <h3 class="a-group"><img src="images/enaga.svg" width="48" height="32" alt=""><span data-i18n="groupDevice">この端末</span></h3>
           <section class="a-panel" id="devicePanel">
             <h2 data-i18n="deviceTitle">通知（この端末）</h2>
             <p class="a-muted" data-i18n="deviceHelp">この端末（このブラウザ）だけの設定です。変えるとすぐ反映され、保存は不要です。</p>
@@ -548,6 +692,7 @@
           </section>
         </div>
         <div class="a-col">
+          <h3 class="a-group"><img src="images/sasa-leaf.svg" width="34" height="34" alt=""><span data-i18n="groupDays">営業日・時間</span></h3>
           <section class="a-panel">
             <h2 data-i18n="breaksTitle">受付停止（休憩など）</h2>
             <p class="a-muted" data-i18n="breaksHelp">指定した時間は新しい予約を受け付けません。枠を選ぶと、その枠だけ止まります。</p>
@@ -642,7 +787,7 @@
 
   const I18N = {
     ja: {
-      adminTitle:'予約管理', adminPassword:'管理者パスワード', login:'ログイン', logout:'ログアウト', logoutConfirm:'ログアウトしますか？', deviceTitle:'通知（この端末）', deviceHelp:'この端末（このブラウザ）だけの設定です。変えるとすぐ反映され、保存は不要です。', notifyDefault:'管理画面を開いたら通知をオンにする', notifyDefaultNote:'ブラウザの仕様で、開いたあと画面を一度タップ（クリック）すると音が出るようになります。', testSound:'試しに鳴らす', pushTitle:'スマホに通知（画面を閉じていても）', pushOn:'この端末で通知を受け取る', pushOff:'受け取らない', pushTest:'テスト通知を送る', pushStateOn:'この端末で受け取っています。Web予約が入った・変更された・キャンセルされたときに通知します（お客様の名前は表示しません）。', pushStateOff:'Web予約が入ったとき、管理画面を閉じていても、この端末に通知が届きます。お客様の名前は表示しません。', pushNeedHome:'iPhone・iPad では、先にこの管理画面を「ホーム画面に追加」し、ホーム画面のアイコンから開いてから設定してください（iOS 16.4 以降）。', pushUnsupported:'このブラウザは通知に対応していません。', pushDenied:'通知が「許可しない」になっています。端末の設定（iPhone は 設定 → 通知 → 予約管理）で許可してください。', pushTestSent:'テスト通知を送りました。数秒で届きます。', pushTestFail:'テスト通知を送れませんでした。もう一度「受け取る」を押してください。', pushFail:'通知の設定ができませんでした。', installTitle:'ホーム画面に追加', installBtn:'ホーム画面に追加', installPrompt:'この管理画面をアプリのように開けます（太極熊猫のアイコン「予約管理」）。', installIos:'Safari の共有ボタン「□↑」→「ホーム画面に追加」で、アプリのように開けます（太極熊猫のアイコン「予約管理」）。', installMenu:'ブラウザのメニュー「︙」→「ホーム画面に追加」で、アプリのように開けます（太極熊猫のアイコン「予約管理」）。', testSpeech:'通知のテストです。', language:'言語', notificationVolume:'音量',
+      adminTitle:'予約管理', adminPassword:'管理者パスワード', login:'ログイン', logout:'ログアウト', logoutConfirm:'ログアウトしますか？', deviceTitle:'通知（この端末）', railWeek:'14日間', groupBooking:'予約の受け方', groupDevice:'この端末', groupDays:'営業日・時間', deviceHelp:'この端末（このブラウザ）だけの設定です。変えるとすぐ反映され、保存は不要です。', notifyDefault:'管理画面を開いたら通知をオンにする', notifyDefaultNote:'ブラウザの仕様で、開いたあと画面を一度タップ（クリック）すると音が出るようになります。', testSound:'試しに鳴らす', pushTitle:'スマホに通知（画面を閉じていても）', pushOn:'この端末で通知を受け取る', pushOff:'受け取らない', pushTest:'テスト通知を送る', pushStateOn:'この端末で受け取っています。Web予約が入った・変更された・キャンセルされたときに通知します（お客様の名前は表示しません）。', pushStateOff:'Web予約が入ったとき、管理画面を閉じていても、この端末に通知が届きます。お客様の名前は表示しません。', pushNeedHome:'iPhone・iPad では、先にこの管理画面を「ホーム画面に追加」し、ホーム画面のアイコンから開いてから設定してください（iOS 16.4 以降）。', pushUnsupported:'このブラウザは通知に対応していません。', pushDenied:'通知が「許可しない」になっています。端末の設定（iPhone は 設定 → 通知 → 予約管理）で許可してください。', pushTestSent:'テスト通知を送りました。数秒で届きます。', pushTestFail:'テスト通知を送れませんでした。もう一度「受け取る」を押してください。', pushFail:'通知の設定ができませんでした。', installTitle:'ホーム画面に追加', installBtn:'ホーム画面に追加', installPrompt:'この管理画面をアプリのように開けます（太極熊猫のアイコン「予約管理」）。', installIos:'Safari の共有ボタン「□↑」→「ホーム画面に追加」で、アプリのように開けます（太極熊猫のアイコン「予約管理」）。', installMenu:'ブラウザのメニュー「︙」→「ホーム画面に追加」で、アプリのように開けます（太極熊猫のアイコン「予約管理」）。', testSpeech:'通知のテストです。', language:'言語', notificationVolume:'音量',
       tabDay:'予約表', tabList:'一覧・検索', tabSettings:'設定', pickDate:'日付', today:'今日', prevDay:'前の日', nextDay:'次の日',
       stopNow:'飛び込み・今から止める', stopHelp:'今からの時間、Web予約を受け付けません（飛び込みのお客様の対応などに）。', allLanes:'すべての枠',
       newBooking:'＋ 予約を入れる', reservationCount:'予約人数', peopleUnit:'名', reservationTotalTime:'施術時間の合計', nextBooking:'次の予約', firstBooking:'最初の予約', noMore:'本日の予約はすべて終了しました', none:'なし',
@@ -670,7 +815,7 @@
       spokenMenu:n=>`${n}の`
     },
     zh: {
-      adminTitle:'预约管理', adminPassword:'管理员密码', login:'登录', logout:'退出登录', logoutConfirm:'确定要退出登录吗？', deviceTitle:'提醒（本设备）', deviceHelp:'只对这台设备（这个浏览器）有效。改了立即生效，不用保存。', notifyDefault:'打开后台时自动开启提醒', notifyDefaultNote:'由于浏览器的限制，打开后需要先点一下屏幕，才会发出声音。', testSound:'试听', pushTitle:'手机推送（关着后台也能收到）', pushOn:'这台设备接收通知', pushOff:'不接收', pushTest:'发送测试通知', pushStateOn:'这台设备正在接收。网上有新预约、改约、取消时会通知（不显示客人姓名）。', pushStateOff:'有网上预约时，就算没开后台，这台设备也能收到通知。不显示客人姓名。', pushNeedHome:'iPhone、iPad 需要先把后台「添加到主屏幕」，再从主屏幕的图标打开后设置（iOS 16.4 以上）。', pushUnsupported:'这个浏览器不支持通知。', pushDenied:'通知被设为「不允许」。请到设备的设置里允许（iPhone：设置 → 通知 → 予約管理）。', pushTestSent:'测试通知已发送，几秒内会收到。', pushTestFail:'测试通知发送失败，请重新点「接收」。', pushFail:'通知设置失败。', installTitle:'添加到主屏幕', installBtn:'添加到主屏幕', installPrompt:'可以像 App 一样打开这个后台（太极熊猫图标「予約管理」）。', installIos:'在 Safari 点分享按钮「□↑」→「添加到主屏幕」，就能像 App 一样打开（太极熊猫图标「予約管理」）。', installMenu:'在浏览器菜单「︙」→「添加到主屏幕」，就能像 App 一样打开（太极熊猫图标「予約管理」）。', testSpeech:'这是提醒测试。', language:'语言', notificationVolume:'音量',
+      adminTitle:'预约管理', adminPassword:'管理员密码', login:'登录', logout:'退出登录', logoutConfirm:'确定要退出登录吗？', deviceTitle:'提醒（本设备）', railWeek:'14天', groupBooking:'预约方式', groupDevice:'本设备', groupDays:'营业日与时间', deviceHelp:'只对这台设备（这个浏览器）有效。改了立即生效，不用保存。', notifyDefault:'打开后台时自动开启提醒', notifyDefaultNote:'由于浏览器的限制，打开后需要先点一下屏幕，才会发出声音。', testSound:'试听', pushTitle:'手机推送（关着后台也能收到）', pushOn:'这台设备接收通知', pushOff:'不接收', pushTest:'发送测试通知', pushStateOn:'这台设备正在接收。网上有新预约、改约、取消时会通知（不显示客人姓名）。', pushStateOff:'有网上预约时，就算没开后台，这台设备也能收到通知。不显示客人姓名。', pushNeedHome:'iPhone、iPad 需要先把后台「添加到主屏幕」，再从主屏幕的图标打开后设置（iOS 16.4 以上）。', pushUnsupported:'这个浏览器不支持通知。', pushDenied:'通知被设为「不允许」。请到设备的设置里允许（iPhone：设置 → 通知 → 予約管理）。', pushTestSent:'测试通知已发送，几秒内会收到。', pushTestFail:'测试通知发送失败，请重新点「接收」。', pushFail:'通知设置失败。', installTitle:'添加到主屏幕', installBtn:'添加到主屏幕', installPrompt:'可以像 App 一样打开这个后台（太极熊猫图标「予約管理」）。', installIos:'在 Safari 点分享按钮「□↑」→「添加到主屏幕」，就能像 App 一样打开（太极熊猫图标「予約管理」）。', installMenu:'在浏览器菜单「︙」→「添加到主屏幕」，就能像 App 一样打开（太极熊猫图标「予約管理」）。', testSpeech:'这是提醒测试。', language:'语言', notificationVolume:'音量',
       tabDay:'预约表', tabList:'列表・搜索', tabSettings:'设置', pickDate:'日期', today:'今天', prevDay:'前一天', nextDay:'后一天',
       stopNow:'临时来客・从现在占用', stopHelp:'从现在开始的一段时间内不接受网上预约（例如接待临时上门的顾客时）。', allLanes:'所有枠',
       newBooking:'＋ 添加预约', reservationCount:'预约人数', peopleUnit:'人', reservationTotalTime:'施术时间合计', nextBooking:'下一位预约', firstBooking:'第一位预约', noMore:'今天的预约已全部结束', none:'无',
