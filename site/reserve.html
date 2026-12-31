@@ -237,9 +237,9 @@
     .reserve-section-title{font-family:var(--serif)}
       /* Booking confirmed: the panda from the logo, happy-eyed */
     .reserve-success-icon{width:120px;height:auto;background:none;margin-bottom:10px}
-    .reserve-success-icon img{width:120px;height:auto;animation:panda-hop .6s cubic-bezier(.3,1.5,.5,1) .15s both}
+    .reserve-success-icon :is(img,.panda){width:120px;height:auto;animation:panda-hop .6s cubic-bezier(.3,1.5,.5,1) .15s both}
     @keyframes panda-hop{from{transform:translateY(14px) scale(.9);opacity:0}to{transform:none;opacity:1}}
-    @media (prefers-reduced-motion:reduce){.reserve-success-icon img{animation:none}}
+    @media (prefers-reduced-motion:reduce){.reserve-success-icon :is(img,.panda){animation:none}}
       /* Success card: same look as the change-success card on manage.html */
     .reserve-success-box{display:inline-grid;gap:6px;min-width:min(100%,300px);padding:14px 22px;border-radius:10px;background:#eef4e8;box-shadow:inset 3px 0 0 #4f7f3a;text-align:center}
     .reserve-success-label{font-size:12px;font-weight:700;letter-spacing:.04em;color:#3f6b2e}
@@ -325,13 +325,13 @@
     .reserve-sum-list dd.empty{color:var(--muted);font-weight:500}
     .reserve-sum-go{margin-top:16px;min-height:48px;font-size:15px}
     .reserve-clinic{display:grid;justify-items:center;gap:2px;padding:16px 14px 14px;border:1px dashed var(--rule,#d6d8dc);border-radius:10px;text-align:center;font-size:13px;color:var(--muted)}
-    .reserve-clinic img{width:92px;height:auto;margin-bottom:4px}
+    .reserve-clinic :is(img,.panda){width:92px;height:auto;margin-bottom:4px}
     .reserve-clinic strong{font-family:var(--serif);font-size:15px;color:var(--ink);letter-spacing:.06em}
     .reserve-clinic a{color:var(--green-dark);font-weight:800}
     body.reserve-page.night-mode .reserve-sum{background:#1d1d1c;border-color:#2f302c;box-shadow:0 18px 45px rgba(0,0,0,.28)}
     body.reserve-page.night-mode .reserve-sum-title{border-bottom-color:#2f302c}
     body.reserve-page.night-mode .reserve-clinic{border-color:#33342f}
-    body.reserve-page.night-mode .reserve-clinic img,body.reserve-page.night-mode .reserve-saved img{filter:brightness(.92) drop-shadow(0 0 .6px #d8d9d3) drop-shadow(0 0 .6px #d8d9d3)}
+    body.reserve-page.night-mode .reserve-clinic :is(img,.panda),body.reserve-page.night-mode .reserve-saved :is(img,.panda){filter:brightness(.92) drop-shadow(0 0 .6px #d8d9d3) drop-shadow(0 0 .6px #d8d9d3)}
 
     /* (5) progress: dots on a line, not buttons */
     .reserve-progress{list-style:none;padding:0;position:relative;display:grid;gap:0;margin:0 0 18px}
@@ -390,7 +390,7 @@
     /* (3) saved customer card */
     .reserve-saved{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 14px;margin:0 0 16px;padding:14px 16px;border:1px solid var(--kincha,#4f7f3a);border-radius:10px;background:#f2f6ee}
     .reserve-saved[hidden],#contactFields[hidden]{display:none}
-    .reserve-saved img{width:46px;height:auto;align-self:center}
+    .reserve-saved :is(img,.panda){width:46px;height:auto;align-self:center}
     .reserve-saved-body{display:grid;gap:1px;min-width:0}
     .reserve-saved-body small{font-size:11px;font-weight:700;color:var(--kincha,#4f7f3a)}
     .reserve-saved-body strong{font-size:17px;color:var(--ink)}
@@ -421,13 +421,13 @@
 
     /* (4) done page */
     .reserve-success-icon{width:132px}
-    .reserve-success-icon img{width:132px}
+    .reserve-success-icon :is(img,.panda){width:132px}
     .reserve-success-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
     .reserve-success-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 20px;border:1.5px solid var(--ink);border-radius:6px;background:var(--paper);color:var(--ink);font-weight:800;text-decoration:none}
     .reserve-success-btn:last-child{background:var(--ai,#1c1c1c);border-color:var(--ai,#1c1c1c);color:#fff}
     body.reserve-page.night-mode .reserve-success-btn{background:transparent;border-color:#ecebe6;color:#ecebe6}
     body.reserve-page.night-mode .reserve-success-btn:last-child{background:#9cc47f;border-color:#9cc47f;color:#10140d}
-    body.reserve-page.night-mode .reserve-success-icon img{filter:brightness(.92) drop-shadow(0 0 .6px #d8d9d3) drop-shadow(0 0 .6px #d8d9d3)}
+    body.reserve-page.night-mode .reserve-success-icon :is(img,.panda){filter:brightness(.92) drop-shadow(0 0 .6px #d8d9d3) drop-shadow(0 0 .6px #d8d9d3)}
 
     /* (2) phone: bottom bar instead of the side card */
     .reserve-bar{display:none}
@@ -451,7 +451,7 @@
       .reserve-hero-text{padding-right:78px}
       .reserve-daybar-ticks span.odd{display:none}
       .reserve-saved{grid-template-columns:1fr auto}
-      .reserve-saved img{display:none}
+      .reserve-saved :is(img,.panda){display:none}
     }
   </style>
 </head>
@@ -1413,6 +1413,7 @@
     setInterval(()=>{ refreshReserveTheme(); if(unavailableOwnedBySlots) renderCurrentUnavailable(); },60000);
   </script>
   <script src="dye.js"></script>
+  <script src="panda.js" defer></script>
   <script src="pwa.js" defer></script>
 </body>
 </html>

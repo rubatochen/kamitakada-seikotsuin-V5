@@ -33,7 +33,7 @@
     .site-footer { padding-bottom: 44px; }
 
     .policy .container.dye { position: relative; }
-    .policy-panda { position: absolute; right: clamp(18px, 4vw, 44px); top: clamp(18px, 3vw, 34px); width: clamp(72px, 12vw, 110px); height: auto; }
+    .policy-panda { position: absolute; z-index: 2; right: clamp(18px, 4vw, 44px); top: clamp(18px, 3vw, 34px); width: clamp(72px, 12vw, 110px); height: auto; }
     body.night-mode .policy-panda { filter: drop-shadow(0 0 .6px #d8d9d3) drop-shadow(0 0 .6px #d8d9d3); }
   </style>
 </head>
@@ -106,6 +106,7 @@
     </div>
   </footer>
   <script src="dye.js"></script>
+  <script src="panda.js" defer></script>
   <script src="pwa.js" defer></script>
 </body>
 </html>

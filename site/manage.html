@@ -182,7 +182,7 @@
 
       <div class="manage-card dye">
         <section class="manage-done seq" id="doneSection" hidden>
-          <img id="donePanda" class="manage-done-panda" src="images/panda-happy.svg" width="120" height="98" alt="">
+          <div id="donePanda"><img class="manage-done-panda" src="images/panda-happy.svg" width="120" height="98" alt=""></div>
           <h2 id="doneTitle" class="manage-done-title"></h2>
           <p id="doneMain" class="manage-done-main"></p>
           <div class="manage-done-box">
@@ -282,7 +282,7 @@
       else if(menuName(a)){const small=document.createElement('small');small.textContent=menuName(a);timeEl.append(small);}
       $('doneSection').classList.toggle('is-update',kind==='update');
       $('doneSection').classList.toggle('is-cancel',kind==='cancel');
-      $('donePanda').src=kind==='update'?'images/panda-happy.svg':'images/panda-wave.svg';
+      $('donePanda').innerHTML=`<img class="manage-done-panda" src="images/panda-${kind==='update'?'happy':'wave'}.svg" width="120" height="98" alt="">`;
       $('doneLabel').textContent=t(kind==='update'?'doneLabelUpdate':'doneLabelCancel');
       $('doneNote').textContent=kind==='update'?t('doneUpdateNote'):'';
     }
@@ -418,6 +418,7 @@
     applyTheme();setInterval(applyTheme,60000);
   </script>
   <script src="dye.js"></script>
+  <script src="panda.js" defer></script>
   <script src="pwa.js" defer></script>
 </body>
 </html>

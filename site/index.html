@@ -291,6 +291,7 @@
       root.id='fixedCalendarRoot';
       root.innerHTML=`
         <div class="fixed-calendar" id="floatingCalendar" aria-label="予約カレンダー">
+          <img class="cal-panda" src="images/panda-peek.svg" width="76" height="44" alt="">
           <button type="button" class="fixed-calendar-title" id="calendarToggle" aria-expanded="true" aria-controls="calendarBody"><span id="calendarTitle"></span><span class="fixed-calendar-meta"><span id="calendarWindow"></span><span class="fixed-calendar-chevron" aria-hidden="true"></span></span></button>
           <div id="calendarBody">
             <div class="fixed-calendar-grid" id="floatingCalendarGrid"></div>
@@ -553,7 +554,7 @@
   <script>
     // Reveal blocks once as they scroll into view (hidden state lives in style.css).
     (function(){
-      const sel='.section-title,.h-kicker,.about-text > p,.about-photo,.feature,.service-item,.flow-list > li,.gallery-grid > img:not(.h-deco),.faq-item,.contact-list > div,.contact-actions,.map-area,.h-strip-item,.h-flow-panda,.h-faq-panda';
+      const sel='.section-title,.h-kicker,.about-text > p,.about-photo,.feature,.service-item,.flow-list > li,.gallery-grid > img:not(.h-deco),.faq-item,.contact-list > div,.contact-actions,.map-area,.h-strip-item';
       try{
         const items=[...document.querySelectorAll(sel)];
         // Stagger siblings of the same kind (e.g. the three features, the five flow steps).
@@ -568,6 +569,7 @@
       }catch(err){document.documentElement.classList.remove('js');}
     })();
   </script>
+  <script src="panda.js" defer></script>
   <script src="pwa.js" defer></script>
 </body>
 </html>
