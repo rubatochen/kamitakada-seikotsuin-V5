@@ -889,7 +889,7 @@ body.night-mode .h-hero-grid { --panel: #0b0b0b; box-shadow: 0 30px 70px rgba(0,
 
 /* wave */
 .panda[data-p="wave"] { --act: 1.6s; }
-.panda[data-p="wave"] .pa { transform-origin: 112px 107px; }
+.panda[data-p="wave"] .pa { transform-origin: 112px 104px; }
 .panda[data-p="wave"].is-idle .pa { animation: p-wave1 1.2s ease-in-out; }
 .panda[data-p="wave"].is-act .pa { animation: p-wave2 1.6s ease-in-out; }
 .panda[data-p="wave"].is-act .pb { animation: p-hop 1.6s ease-out; }
@@ -898,8 +898,8 @@ body.night-mode .h-hero-grid { --panel: #0b0b0b; box-shadow: 0 30px 70px rgba(0,
 
 /* stretch */
 .panda[data-p="stretch"] { --act: 1.7s; }
-.panda[data-p="stretch"] .pa { transform-origin: 112px 107px; }
-.panda[data-p="stretch"] .pb2 { transform-origin: 48px 107px; }
+.panda[data-p="stretch"] .pa { transform-origin: 112px 104px; }
+.panda[data-p="stretch"] .pb2 { transform-origin: 48px 104px; }
 .panda[data-p="stretch"].is-idle .pb { animation: p-lean 1.2s ease-in-out; }
 .panda[data-p="stretch"].is-act .pb { animation: p-stretch 1.7s cubic-bezier(.4, 0, .3, 1); }
 .panda[data-p="stretch"].is-act .pa { animation: p-reach-r 1.7s cubic-bezier(.4, 0, .3, 1); }
@@ -914,13 +914,14 @@ body.night-mode .h-hero-grid { --panel: #0b0b0b; box-shadow: 0 30px 70px rgba(0,
 .panda[data-p="tea"] .pp { transform-origin: 80px 110px; }
 .panda[data-p="tea"].is-idle .pp { animation: p-sway 1.2s ease-in-out; }
 .panda[data-p="tea"].is-act .pp { animation: p-sip 2.4s ease-in-out; }
-.panda[data-p="tea"].is-act .pm { animation: p-sip-mouth 2.4s linear; }
+.panda[data-p="tea"] .pt { transform-origin: 80px 95px; }
+.panda[data-p="tea"].is-act .pt { animation: p-tilt 2.4s ease-in-out; }   /* cup tips towards the mouth: the opening gets narrower */
 .panda[data-p="tea"].is-act .pb { animation: p-sigh 2.4s ease-in-out; }
 .panda[data-p="tea"] .px { transform-origin: 118px 76px; }
 .panda[data-p="tea"].is-act .px { animation: p-puff 2.4s ease-out; }
 @keyframes p-sway { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-2deg); } 70% { transform: rotate(2deg); } }
-@keyframes p-sip { 0%, 64%, 100% { transform: none; } 18%, 48% { transform: translateY(-12px); } 33% { transform: translateY(-14px); } }
-@keyframes p-sip-mouth { 0%, 14%, 54%, 100% { opacity: 1; } 16%, 52% { opacity: 0; } }
+@keyframes p-sip { 0%, 64%, 100% { transform: none; } 18%, 48% { transform: translateY(-17px); } 33% { transform: translateY(-19px); } }
+@keyframes p-tilt { 0%, 8%, 60%, 100% { transform: none; } 22%, 46% { transform: scaleY(.45); } }
 @keyframes p-sigh { 0%, 58%, 100% { transform: none; } 72% { transform: scale(1.04, .95); } }
 @keyframes p-puff { 0%, 58% { opacity: 0; transform: scale(.3); } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(12px, -14px) scale(1.15); } }
 
